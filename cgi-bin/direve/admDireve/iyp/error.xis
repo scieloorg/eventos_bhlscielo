@@ -1,0 +1,40 @@
+<function name="Error" action="replace" tag="1">
+	<!--
+	Par�metros:
+	^c - codigo do erro
+	^f - nome do arquivo
+	-->
+	
+	<display>
+		<htmlpft>
+
+			<html>				
+			<head>
+				<title>iyp ERROR</title>
+			</head>
+				
+			<body>
+				<center>
+				<font face="Trebuchet MS" size="2">
+					<b>iyp ERROR</b>
+					<hr noshade>
+					[pft]
+					select val(v1^c)
+
+					case 1:
+						'File <font color="Red">',v1^f,'</font> not found.'/,
+
+					elsecase
+						'Message <font color="Red">',v1,'</font>'/,
+
+					endsel
+					[/pft]
+				</font>
+				</center>
+			</body>
+			</html>
+		</htmlpft>
+	</display>
+	<flow action="exit">0</flow>
+	
+</function>

@@ -1,0 +1,15 @@
+,proc('d8010a8010{'
+,if v1102 <> '0' then 
+	,'Erro ao gravar, tente novamente...',
+,else
+        ,'Evento editado com sucesso!',
+                                '</h3>'
+                                else if v1104 = 'en' then
+                                '<h3>''<br/>'
+                                'New event updated!'
+                                 '</h3>'
+                                 else if v1104 = 'es' then
+                                 '<h3>''<br/>'
+                                'Nuevo evento editado com sucesso!'
+                                 '</h3>'
+                                  fi fi fi fi)

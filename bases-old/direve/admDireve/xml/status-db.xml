@@ -1,0 +1,9 @@
+<result function="statusdb">
+<message>
+	<item type="statusdb">unlocked</item>
+	<item type="locked">0</item>
+	<item type="unlocked">2</item>
+	<item type="isis-total">2</item>
+	<item type="return">0</item>
+</message>
+</result>

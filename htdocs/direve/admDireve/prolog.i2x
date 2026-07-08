@@ -1,0 +1,25 @@
+record=prolog
+1002 Isis_Total
+1031 showing-from
+1032 showing-to
+1606 stop
+1613 page
+1651 backward-navigation
+1651^p nav-page
+1651^s nav-status
+1652 page-navigation
+1652^p nav-page
+1652^s nav-status
+1653 forward-navigation
+1653^p nav-page
+1653^s nav-status
+2000 newexpr
+2002 expr
+2004 connector
+2005 key
+2006 select-x
+2007 show
+2011 select1
+2011^p show
+2012 select2
+2012^p show

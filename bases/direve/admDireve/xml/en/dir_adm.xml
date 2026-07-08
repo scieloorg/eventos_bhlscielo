@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!--
+File Name:dir_adm.xml
+Created Date:28.05.2002
+Version:1.0
+Created By Roberta M Takenaka
+Description:
+	System Configuration: required files, labels, functions and users description
+-->
+<dir-admin lang="en" version="1.0">
+	<site-info>
+		<item type="title" label="** Event Directory Administration System **"/>
+		<item type="header" label="Event Directory Administration System" css="siteTitle"/>
+		<item type="footer"/>
+		<item type="about"/>
+		<item type="contact"/>
+		<item type="faq"/>
+		<item type="other-lang">
+			<item/>
+			<item/>
+		</item>
+		<item type="css" label="/direve/admDireve/css/diradm.css"/>
+		<item type="js" label="/direve/admDireve/js/functions.js"/>
+	</site-info>
+	<attach-list>
+		<attach id="system" file="../system.xml"/>
+        <attach id="status-db" file="../status-db.xml"/>
+        <attach id="country" file="en-country.xml" defaultValue="BR"/>
+        <attach id="oficial-lang" file="en-language.xml"/>
+        <attach id="event-type" file="en-event-type.xml"/>
+        <attach id="target" file="en-target.xml"/>
+        <attach id="subject-area" file="en-subject.xml"/>
+        <attach id="descriptor" file="en-descriptor.xml"/>
+        <attach id="date" file="date.xml"/>
+	</attach-list>
+	<actions>
+		<item type="exit" label="Exit" id="1" href="javascript:close_up();"/>
+		<item type="delete" label="apagar" id="4"/>
+		<item type="edit" label="editar" id="6"/>
+		<item type="return" label="Back" id="7" href="/direve/admDireve/"/>
+	</actions>
+	<messages>
+		<message function="delete">
+			<item class="info" type="message" id="instruction">
+				Click on "Confirm" to delete the event or <br/>
+				on "Back" to cancel and go back to the main page...
+			</item>
+			<item class="success" type="message" id="SUCCESS"> 
+				Event deleted...!<br/>
+				Click on "Exit" to go back to the main page...		
+			</item>
+			<item class="error" type="message" id="error">
+				Error when deleting the event!!
+			</item>
+		</message>
+		<message function="update">
+			<item class="success" type="message" id="SUCCESS">
+				Successfully edited event!
+			</item>
+			<item class="error" type="message" id="edit_error">
+				Error when updating the event!!
+			</item>
+			<item class="error" type="message" id="save_error">			
+				Error when saving the event!
+				Try again
+			</item>
+		</message>
+		<message function="show">
+			<item class="info" type="message" id="label"/>
+		</message>
+		<message function="insert">
+			<item class="success" type="message" id="SUCCESS">
+				New event saved!
+				To complete the additional information of the event, use the 'Edit' option.
+			</item>
+			<item class="error" type="message" id="save_error">
+				Error when trying to save the record!
+				Try again!
+			</item>
+			<item class="info" type="message" id="instruction">
+				To insert a new event, fill the form and click on "Save". To cancel and go back to the main page, click on "Back".
+			</item>
+		</message>
+		<message function="publish">
+			<item class="info" type="message" id="instruction">
+				All the events checked as VALIDATED STATUS
+				will be published in the Internet!! 
+			</item>
+			<item class="success" type="message" id="SUCCESS">
+				Events successfully published!!
+			</item>
+			<item class="error" type="message" id="error">
+				Error when trying to publish the events!
+			</item>
+		</message>
+		<message function="activate">
+			<item class="success" type="message" id="on">
+				System was activated!		
+			</item>
+			<item class="error" type="message" id="off">
+				System was not activated!		
+			</item>
+		</message>
+		<message function="deactivate">
+			<item class="success" type="message" id="off">
+				System under maintenance!
+			</item>
+			<item class="error" type="message" id="on">
+				System is active!
+			</item>
+		</message>
+		<message function="invert">
+			<item class="success" type="message" id="0">
+				Inverted file successfully generated!
+			</item>
+		</message>
+		<message function="backup">
+			<item class="success" type="message" id="SUCCESS">
+				Backup successfully generated!
+			</item>
+		</message>
+		<message function="unlock">
+			<item class="success" type="message" id="0">
+				Database unlocked!
+			</item>
+		</message>
+		<message function="status">
+			<item class="success" type="message" id="SUCCESS" old_id="8">
+				Alteração do Status do Evento com Sucesso
+			</item>
+			<item class="error" type="message" id="error" old_id="9">
+				Error ao Alterar Status do Evento!
+			</item>
+			<item class="info" type="message" id="instruction" old_id="10">
+				Mudar o status da base de dados para
+			</item>
+		</message>
+	</messages>
+	<functions label="Functions">
+		<item type="show" scope="record" label="View" action="/direve/xmlRoot.php" method="post" onSubmit="javascript:concat2values(xml, expr);">
+			<item type="data-enter" id="1" label="Information about the event">
+				<item type="text" name="name" label="Event title" size="50"/>
+				<item type="text" name="start-date" label="Start date" size="8" maxl="8"/>
+				<item type="text" name="end-date" label="End date" size="8" maxl="8"/>
+				<item type="text" name="url" label="URL of the event" size="40"/>
+				<item type="text" name="city" label="City" size="20"/>
+				<item type="combo" name="country" label="Country" size="15" value="country"/>
+				<item type="text" name="email" label="E-mail" size="25"/>
+				<item type="textarea" rows="5" cols="35" name="other-contact" label="Other contact ways"/>
+				<item type="combo" name="oficial-lang" label="Oficial idiom" size="15" value="oficial-lang"/>
+				<item type="combo" name="event-type" label="Event type" size="15" value="event-type"/>
+				<item type="textarea" name="target" label="Target" rows="5" cols="35"/>
+				<item type="textarea" name="subject-area" label="Subject area" rows="5" cols="35"/>
+				<item type="textarea" name="descriptors" label="Descriptors" rows="5" cols="35"/>
+				<item type="textarea" rows="5" cols="35" name="observations" label="Observations"/>
+				<item type="button" name="home" value="OK"/>
+				<item type="hidden" value="xml=http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/show.xis"/>
+				<item type="hidden" value="xsl=admDireve/xsl/show.xsl"/>
+			</item>
+		</item>
+		<item type="insert" id="1" name="census" scope="db" label="Insert" action="/cgi-bin/wxis.exe/" method="post" onSubmit="return validateForm(document.census.elements['start-date'],document.census.elements['end-date'],this);" target="submitdatawindow">
+			<item type="data-enter" id="1" label="New Event - Basic Information">
+				<item type="hidden" name="IsisScript" size="" value="direve/admDireve/insert.xis"/>
+				<item type="text" name="name" title="Event name" label="Event name" size="50"/>
+				<item type="date" name="start-date" title="Start date" label="Start date" value="date" onBlur="javascript:Data(this);"/>
+				<item type="date" name="end-date" title="End date" label="End date" value="date" onBlur="javascript:verifyLastDate(census.elements['start-date'],this);"/>
+				<item type="text" name="url" label="URL of the event" size="50" onBlur="javascript:completeUrl(this);"/>
+				<item type="text" name="city" title="City" label="City" size="20"/>
+				<item type="combo" name="country" title="Country" label="Country" size="15" value="country"/>
+				<item type="submit" value="Save"/>
+				<item type="button" name="home" value="Back"/>
+			</item>
+		</item>
+		<item type="delete" id="2" label="Delete" name="census" action="/cgi-bin/wxis.exe/" method="post" onSubmit="return submit_data();" target="submitdatawindow">
+			<item type="data-display" id="1" label="Deleting the event">
+				<item type="hidden" name="IsisScript" size="" value="direve/admDireve/delete.xis"/>
+				<item type="text" css="label" name="name" label="Event name" size="50"/>
+				<item type="text" css="label" name="start-date" label="Start date" size="8"/>
+				<item type="text" css="label" name="end-date" label="End date" size="8"/>
+				<item type="text" css="label" name="url" label="URL of the Event" size="40"/>
+				<item type="text" css="label" name="city" label="City" size="20"/>
+				<item type="combo" css="label" name="country" label="Country" size="15" value="country"/>
+				<item type="text" name="email" label="E-mail" size="25"/>
+				<item type="textarea" rows="5" cols="35" name="other-contact" label="Other ways to contact us"/>
+				<item type="combo" name="oficial-lang" label="Oficial Idiom" size="15" value="oficial-lang"/>
+				<item type="combo" name="event-type" label="Event type" size="15" value="event-type"/>
+				<item type="textarea" name="target" label="Target" rows="5" cols="35"/>
+				<item type="textarea" name="subject-area" label="Subject Area" rows="5" cols="35"/>
+				<item type="textarea" name="descriptors" label="Descriptors" rows="5" cols="35"/>
+				<item type="textarea" rows="5" cols="35" name="observations" label="Observations"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Back"/>
+			</item>
+		</item>
+		<item type="update" id="3" scope="record" label="Edit" name="census" action="/cgi-bin/wxis.exe/" method="post" onSubmit="return validateForm(document.census.elements['start-date'],document.census.elements['end-date'],this);" target="submitdatawindow">
+			<item type="data-enter" id="1" label="Editing Events">
+				<item type="hidden" name="IsisScript" size="" value="direve/admDireve/update.xis"/>
+				<item type="text" name="name" title="Event name" label="Event name" size="50"/>
+				<item type="text" css="label" name="status" label="Status"/>
+				<item type="date" name="start-date" title="Start Date" label="Start date" value="date" size="8" maxl="8" onBlur="javascript:Data(this);"/>
+				<item type="date" name="end-date" title="End date" label="End date" value="date" size="8" maxl="8" onBlur="javascript:verifyLastDate(census.elements['start-date'],this);"/>
+				<item type="text" name="url" label="URL of the event" size="50"/>
+				<item type="text" name="city" title="City" label="City" size="20"/>
+				<item type="combo" name="country" title="Country" label="Country" size="15" value="country"/>
+				<item type="text" name="email" label="E-mail" size="25"/>
+				<item type="textarea" rows="5" cols="35" name="other-contact" label="Other ways to contact us" help="Enter one way to contact us for each line"/>
+				<item type="combo" name="oficial-lang" label="Oficial language" size="15" value="oficial-lang"/>
+				<item type="combo" name="event-type" label="Event type" size="15" value="event-type"/>
+				<item type="textarea" name="target" label="Target" rows="5" cols="35" help="Enter one target for each line"/>
+				<item type="textarea" name="subject-area" label="Subject area" rows="5" cols="35" help="Enter one subject area for each line"/>
+				<item type="textarea" name="descriptors" label="Descriptors" rows="5" cols="35" help="Enter one descriptor for each line"/>
+				<item type="textarea" rows="5" cols="35" name="observations" label="Observations" help="Enter one observation for each line"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Back"/>
+			</item>
+		</item>
+		<item type="message" id="4" name="formMessages" scope="form" method="post">
+			<item type="message" id="2" label="">
+				<item type="hidden" name="startHelpText" value="Change or delete the field content"/>
+				<item type="hidden" name="endHelpText" value=" to continue!"/>
+				<item type="hidden" name="fieldText" value="The field content "/>
+				<item type="hidden" name="invalidText" value=" is invalid! "/>
+				<item type="hidden" name="confirmText" value="All the data are OK to be sent to the database?"/>
+				<item type="hidden" name="missingField" value="Please, inform the value of the field "/>
+				<item type="hidden" name="invalidLastDate" value="End date does not match to the start date"/>
+			</item>
+		</item>
+		<item type="activate" id="4" scope="system" label="Activate the system" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="2" label="System activation">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/direve/admDireve/control.php?op=on|function=activate"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+		<item type="deactivate" id="4" scope="system" label="Deactivate the system" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="2" label="Deactivation the system">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/direve/admDireve/control.php?op=off|function=deactivate"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+		<!--item type="cancel" id="4" scope="navigation" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process">
+				<item type="hidden" name="xsl" value="direve/admDireve/xsl/home.xsl"/>
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/iyp/iyp.xis|iyp_def=direve/admDireve/diradm.def|page=1|expr=$"/>
+				<item type="submit" value="Cancel"/>
+			</item>
+		</item-->
+		<item type="home" id="4" scope="navigation" action="/direve/xmlRoot.php" method="post">
+			<item type="">
+				<item type="hidden" name="xsl" value="admDireve/xsl/home.xsl"/>
+				<item type="submit" value="OK"/>
+			</item>
+		</item>
+		<item type="publish" id="4" scope="db" label="Publish" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="2" label="Publish validated events">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/direve/admDireve/publish.php"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Publish"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+		<item type="changeStatus" id="5" scope="record" label="Status do Evento">
+			<item type="data-enter" id="1" label="Alterando Status do Evento">
+				<item type="select" name="status" label="Status"/>
+			</item>
+		</item>
+		<item type="changeStatus" id="6" scope="db" label="Status da Base">
+			<item type="data-enter" id="1" label="Alterando Status da Base">
+				<item type="select" name="status" label="Status"/>
+			</item>
+		</item>
+		<item type="adduser" id="7" scope="db" label="Adicionar Usuário"/>
+		<item type="deluser" id="8" scope="db" label="Delete Usuário"/>
+		<item type="edituser" id="9" scope="db" label="Edit Usuário"/>
+		<item type="invert" id="10" scope="db" label="Invert Database" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="1" label="Generation of the inverted file">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/invert.xis|db=[PATH_DATABASE]admDireve/direve"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+		<item type="unlock" id="unlock" scope="db" label="Unlock records" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="1" label="Unlock the records">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/unlock.xis|db=[PATH_DATABASE]admDireve/direve|statusXML=[DOCUMENT_ROOT][PATH_DATA]admDireve/xml/status-db.xml"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+		<item type="backup" id="11" scope="db" label="Database backup" action="/direve/xmlRoot.php" method="post">
+			<item type="data-process" id="1" label="Generation of the database backup">
+				<item type="hidden" name="xml" value="http://[SERVERNAME]/direve/admDireve/backup.php"/>
+				<item type="hidden" name="xsl" value="admDireve/xsl/operations.xsl"/>
+				<item type="submit" value="Confirm"/>
+				<item type="button" name="home" value="Cancel"/>
+			</item>
+		</item>
+	</functions>
+	<links>
+		<item type="data-show" label="View" method="post" onSubmit="javascript:concat2values(xml, expr);" id="show" menu="record">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/show.xsl&amp;"/>
+			<item type="xml" value="xml=http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/show.xis|busca="/>
+		</item>
+		<item type="data-enter" label="Insert" id="insert" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/insert.xsl"/>
+		</item>
+		<item type="data-enter" label="Edit" id="update" menu="record">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/update.xsl&amp;"/>
+			<item type="xml" value="xml=http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/edit.xis|busca="/>
+		</item>
+		<item type="data-enter" label="Delete" id="delete" menu="record">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/delete.xsl&amp;"/>
+			<item type="xml" value="xml=http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/edit.xis|busca="/>
+		</item>
+		<item type="data-enter" id="home" label="Back">
+			<item type="php" value="/direve/admDireve/back.php?"/>
+		</item>
+		<item type="data-enter" id="cancel" label="Cancel">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/home.xsl"/>
+		</item>
+		<item type="data-enter" label="Activate the system" id="activate" menu="home" scope="system" status="on">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/operations.xsl"/>
+		</item>
+		<!-->codigo comentado devido ao não funcionamento desta opcao. Rafael Novello<-->
+		<!--item type="data-enter" label="Deactivate the system" id="deactivate" menu="home" scope="system" status="off">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/operations.xsl"/>
+		</item-->
+		<item type="data-enter" label="Generate the backup" id="backup" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/operations.xsl"/>
+		</item>
+		<item type="data-enter" label="Unlock the database" id="unlock" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/operations.xsl"/>
+		</item>
+		<item type="data-enter" label="Generate the inverted file" id="invert" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/operations.xsl"/>
+		</item>
+		<item type="data-enter" label="Administrate users" id="log" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/adm/tree-user.xsl&amp;"/>
+			<item type="xsl" value="xml=admDireve/xml/en/adm.xml&amp;"/>
+			<item type="page" value="page=users&amp;"/>
+		</item>
+		<item type="data-enter" label="Publish" id="publish" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xml" value="xml=http://[SERVERNAME]//cgi-bin/wxis.exe/?IsisScript=direve/admDireve/publish.xis|db_edit=[PATH_DATABASE]admDireve/direve|db_online_tmp=[PATH_DATABASE]admDireve/online_tmp"/>
+			<item type="xsl" value="&amp;xsl=admDireve/xsl/operations.xsl"/>
+		</item>
+		<item type="" id="exit" label="Exit" menu="home">
+			<item type="php" value="/direve/xmlRoot.php?"/>
+			<item type="xsl" value="xsl=admDireve/xsl/home.xsl"/>
+		</item>
+	</links>
+	<search label="Search" action="/direve/xmlRoot.php" method="post" onSubmit="javascript:concat2values(xml, expr);">
+		<item type="text" name="expr" size="40"/>
+		<item type="submit" value="Search"/>
+		<item type="hidden" value="http://[SERVERNAME]/cgi-bin/wxis.exe/?IsisScript=direve/admDireve/iyp/iyp.xis|iyp_def=direve/admDireve/diradm.def|page=1|" name="xml"/>
+		<item type="hidden" value="admDireve/xsl/home.xsl" name="xsl"/>
+		<item type="hidden" value="en" name="lang"/>
+	</search>
+	<result-list>
+		<tab-header>
+			<item type="label" css="tab_header" id="isis-current" value="Occurrence"/>
+			<item type="label" css="tab_header" id="start-date" value="Date"/>
+			<item type="label" css="tab_header" id="url" value="URL of the event"/>
+			<item type="label" css="tab_header" id="status" value="Validation Status"/>
+			<item type="label" css="tab_header" id="isis-status" value="Record status" up="OK"/>
+		</tab-header>
+		<item type="header" css="header" label="Event list">
+			<item type="label" css="label" id="newexpr">Search for: </item>
+			<item type="label" css="label" id="Isis_Total">Events found: </item>
+			<item type="label" css="label" id="showing-from">Showing pages: </item>
+			<item type="label" css="label" id="page">Page: </item>
+			<item type="label" css="label" id="page-navigation">Go to page: </item>
+		</item>
+		<item type="footer"/>
+	</result-list>
+	<status-list>
+		<item type="record">
+			<item type="status" id="2" label="Not Validated" css="status_invalid"/>
+			<item type="status" id="3" label="Validated" css="status_valid"/>
+			<item type="status" id="0" label="Not available" css="status_unavailable"/>
+			<item type="status" id="1" label="Checked to not available" css="status_unavailable_mark"/>
+		</item>
+		<item type="isis">
+			<item type="status" name="locked" id="-2" label="Locked" css="status_locked"/>
+			<item type="status" name="unlocked" id="0" label="Unlocked" css="status_valid"/>
+		</item>
+		<item type="db">
+			<item type="status" id="0" label="Activated"/>
+			<item type="status" id="1" label="Deactivated"/>
+		</item>
+	</status-list>
+	<user-type>
+		<item type="user" id="doc" label="Documentalist">
+			<function-list>
+				<item rid="insert"/>
+				<item rid="delete"/>
+				<item rid="update"/>
+				<item rid="show"/>
+				<item rid="search"/>
+				<item rid="home"/>
+			</function-list>
+		</item>
+		<item type="user" id="ed" label="Publisher">
+			<function-list>
+				<item rid="delete"/>
+				<item rid="update"/>
+				<item rid="show"/>
+				<item rid="search"/>
+				<item rid="changeStatus"/>
+				<item rid="home"/>
+			</function-list>
+		</item>
+		<item type="user" id="adm" label="Administrator">
+			<function-list>
+				<item rid="activate"/>
+				<item rid="deactivate"/>
+				<item rid="backup"/>
+				<item rid="invert"/>
+				<item rid="unlock"/>
+				<item rid="publish"/>
+				<item rid="search"/>
+				<item rid="home"/>
+				<item rid="log"/>
+			</function-list>
+		</item>
+	</user-type>
+</dir-admin>

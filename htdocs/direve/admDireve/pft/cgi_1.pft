@@ -1,0 +1,6 @@
+<field action="cgi" tag="501">name</field>
+<field action="cgi" tag="507">start-date</field>
+<field action="cgi" tag="509">end-date</field>
+<field action="cgi" tag="505">url</field>
+<field action="cgi" tag="513">city</field>
+<field action="cgi" tag="740">country</field>

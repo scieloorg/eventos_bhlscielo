@@ -1,0 +1,5 @@
+<?php
+$RSS_LANG["title"] = "Diretório de Eventos da BVS";
+$RSS_LANG["description"] = "Últimos Eventos da BVS";
+$RSS_LANG["suggest_event"] = "Indicação de Evento";
+?>

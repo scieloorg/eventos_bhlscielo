@@ -1,0 +1,80 @@
+<function name="getDefine" action="replace" tag="1">
+	<!--
+	Parâmetros:
+	^c - nome do campo do cgi que contém o nome do arquivo de definições
+	^d - número do campo para retornar o nome do arquivo de definições
+	^r - número do campo para retornar o conteúdo do arquivo
+	-->
+
+	<field action="cgi" tag="2"><pft>v1^c</pft></field>
+	<field action="export" tag="first line"><pft>v1^d/,'2'</pft></field>
+	<field action="replace" tag="2"><pft>getenv('PATH_TRANSLATED'),v2</pft></field>
+	<!-- 
+	   Adiciondo por Domingos, corrigindo o path-translate nas instancias bireme 
+	   Em 05-08-2008
+	-->
+	<field action="replace" tag="2">
+        <pft>
+                    replace(v2,'direve.php','')
+        </pft>
+    </field>
+    
+    <field action="replace" tag="2">
+        <pft>
+                    replace(v2,'index.php','')
+        </pft>
+    </field>
+    
+    <field action="replace" tag="2">
+        <pft>
+                    replace(v2,'index.htm','')
+        </pft>
+    </field>
+	<field action="statusfile" tag="3"><pft>v2</pft></field>
+	<call name="Error"><pft>if v3^s : 'e' then , else '^c1^f',v2 fi</pft></call>
+
+	<return action="replace" tag="first line" split="occ"><pft>v1^r/,cat(v2)</pft></return>
+
+</function>
+
+
+<function name="readDefine" action="replace" tag="1">
+	<!--
+	Parâmetro:
+	^f - número do campo que contém as definições
+	^a - número do campo que contém a tabela de associação de campos do define
+	-->
+
+	<field action="import" tag="2"><pft>v1^f</pft></field>
+	<field action="import" tag="3"><pft>v1^a</pft></field>
+
+	<cgitable><pft>(if p(v3^d) and p(v3^t) then v3^t,x1,v3^d/ fi)</pft></cgitable>
+	<field action="replace" tag="3" split="occ">
+		<pft>
+			(
+				if p(v3^d) then
+					'^d',v3^d,'=^s',f(size(v3^d)+1,1,0),'^t',v3^t/
+				fi
+			)
+		</pft>
+	</field>
+	<field action="replace" tag="4">
+		<pft>
+			'('/
+			(
+				`if size(v`,v3^t,`[1]) = 0 and v2.`,v3^s,` = '`,v3^d,`' then 'a`,v3^t,`~',v2*`,v3^s,`,'~' fi`/
+			)
+			')'/
+		</pft>
+	</field>
+
+	<proc><pft><pft>v4</pft></pft></proc>
+
+	<return action="replace" tag="list">
+		<pft>
+			v1^f, /* deleta o campo que contém a definição */
+			|,|v3^t
+		</pft>
+	</return>
+
+</function>

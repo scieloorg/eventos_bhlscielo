@@ -1,0 +1,39 @@
+<function name="getExpression" action="replace" tag="1">
+	<!--
+	Parâmetros:
+	^e - número do campo que contém o formato com a sintaxe da expressão de busca
+	^c - número do campo que contém a lista de campos para montar a expressão de busca
+	^r - número do campo para retornar a expressão de busca
+	-->
+
+	<field action="import" tag="2"><pft>v1^e</pft></field>
+	<field action="import" tag="3"><pft>v1^c</pft></field>
+	<cgitable><pft>(v3^f| |,v3^n/)</pft></cgitable>
+
+	<do>
+
+		<parm name="to"><pft>f(nocc(v3),1,0)</pft></parm>
+		<field action="define" tag="1001">Isis_Current</field>
+
+		<loop>
+
+			<field action="import" tag="list">3</field>
+			<field action="replace" tag="4"><pft>(if p(v3) and iocc = val(v1001[1]) then v3 break fi)</pft></field>
+			<flow action="skip"><pft>if a(v4^c) then 'Next' fi</pft></flow>
+
+			<field action="cgi" tag="5"><pft>v4^n</pft></field>
+			<field action="replace" tag="5" split="occ"><pft>replace(v5,' ',s(#))</pft></field>
+			<field action="replace" tag="5"><pft>v5+| |</pft></field>
+			<field action="cgi" tag="6"><pft>v4^c</pft></field>
+			<field action="replace" tag="5"><pft>replace(v5,' ',s(' ',v6,' '))</pft></field>
+			<field action="export" tag="first line"><pft>v4^f/,'5'</pft></field>
+
+		</loop>
+
+		<field action="replace" tag="4"><pft><pft>v2</pft></pft></field>
+		<field action="replace" tag="4"><pft>"$"n4</pft></field>
+		<return action="replace" tag="list"><pft>'[4:',v1^r,']'</pft></return>
+
+	</do>
+	
+</function>

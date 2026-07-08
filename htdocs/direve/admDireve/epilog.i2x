@@ -1,0 +1,12 @@
+record=epilog
+1002 Isis_Total
+1613 page
+1651 backward-navigation
+1651^p nav-page
+1651^s nav-status
+1652 page-navigation
+1652^p nav-page
+1652^s nav-status
+1653 forward-navigation
+1653^p nav-page
+1653^s nav-status

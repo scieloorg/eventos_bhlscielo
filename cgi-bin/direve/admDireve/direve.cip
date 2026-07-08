@@ -1,0 +1,4 @@
+direve.*=../bases/direve/admDireve/direve.*
+gizmoXML.*=../bases/direve/admDireve/gizmoXML.*
+index.*=../bases/direve/admDireve/index.*
+MESSAGE.PFT=../htdocs/direve/admDireve/pft/message.pft

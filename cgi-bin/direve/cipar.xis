@@ -1,0 +1,34 @@
+
+<field action="replace" tag="5999" split="occ"><pft>cat(v2001,'direve/direve.def')</pft></field>
+<field action="replace" tag="5000">
+	<pft>
+		,(,			  
+  		  ,if v5999 : 'PATH_DATABASE=' then '^b',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		  ,if v5999 : 'PATH_CGI-BIN='  then '^c',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		  ,if v5999 : 'PATH_DATA='     then '^d',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,  			  
+		  ,if v5999 : 'TEMPDIR='   	   then '^t',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		,),  
+	</pft>
+</field>	
+
+<parm name="cipar">    				
+	<pft>				
+		,"CI_TEMPDIR="v5000^t,/
+		
+		'EVENT.*=',v5000^b, 'online.*'/
+
+		'GIZMO_XML.*=',v5000^b,'tab/gizmoXML.*'/
+		'GIZMO_CRLF.*=',v5000^b,'tab/gizmoCRLF.*'/
+
+		'MONTH.*=',v5000^b,'month/',v2000,'/month.*'/		
+		'EVENT-TYPE.*=',v5000^b,'event-type/',v2000,'/event-type.*'/
+		'LOAD-AREA.PFT=',v2001,'direve/load-area.pft'/
+		'LOAD-COUNTRY.PFT=',v2001,'direve/load-country.pft'/
+		'LOAD-TYPE.PFT=',v2001,'direve/load-type.pft'/
+		'LOAD-DATE.PFT=',v2001,'direve/load-date.pft'/
+		'LOAD-SUBJECT.PFT=',v2001,'direve/load-subject.pft'/
+
+		'EVENT-I2X.PFT=',v2001,'direve/event-i2x.pft'/
+	
+	</pft>
+</parm>	

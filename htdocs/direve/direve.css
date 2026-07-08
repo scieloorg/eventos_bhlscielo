@@ -1,0 +1,105 @@
+BODY {
+	background-image: url("images/topBackground.jpg");	background-repeat: repeat-x;
+	color: #000000;
+}
+
+TD {
+	font-family : Verdana, arial;
+	font-size: 8pt;
+	color: #000000;
+}
+
+A {
+	font-family : Verdana, arial;
+	font-size: 8pt;
+	color: #000000;
+	text-decoration: none;
+}
+
+A:hover {
+	text-decoration: underline;
+}
+
+.top {
+
+}
+img {
+   border: 0;
+}
+.top_parent {	
+	text-align: right;
+}
+
+.top_identification {
+	background-color: #404C91;	
+}
+
+.site_name {
+	font-family: Verdana, arial;
+	font-size: 15pt;
+	font-weight: bold;
+	color: #9F3922;
+}
+
+.name {
+	font-size: 9pt;
+	text-decoration: none;
+}
+
+.name:hover {
+	text-decoration: underline;
+}
+
+.navigation {
+	background-color: #C8ECAE;
+	color: #9F3922;
+	font-weight: bold;
+}
+
+.title {
+	font-family: Verdana, arial;
+	font-size: 11pt;
+	font-weight: bold;
+	color: #9F3922;
+}
+
+.search {
+	background-color: #C8ECAE;
+}
+
+.searchTitle,.date {
+	font-family: Verdana, arial;
+	font-size: 10pt;
+	font-weight: bold;
+	color: #000000;	
+}
+
+INPUT, SELECT {
+	font-family: Verdana, arial; 
+	font-size: 8pt; 
+}
+
+.input_submit {
+	font-family: Verdana, arial; 
+	font-size: 9pt; 
+	font-weight: bold; 
+	border: 1px #000000 solid; 
+	background-color: #EFF5F5; 
+	color: #000000;
+}
+
+.box {
+	border: 2px #C8ECAE solid; 
+}
+
+.box_title {
+	background-color: #C8ECAE;
+	color: #000000;
+	font-weight: bold;
+	font-size: 10pt;
+	text-align: center;
+}
+
+.box_content {
+	background-color: #EFF5F5;
+}

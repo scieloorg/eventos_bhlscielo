@@ -1,0 +1,14 @@
+/*
+1001 isis-current
+1002 isis-total
+1102 isis-status
+10 id
+501 name
+507 start-date
+509 end-date
+710 city
+740 country
+610 subject-area
+*/
+'<item id="',v1001,'" total="',v1002,'">',v10| |,v501| |,|(|v507|-|,v509|) |,v710|, |,v740,'</item>'/
+

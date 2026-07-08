@@ -1,0 +1,184 @@
+02189000000000577000450001000880000001000990008801000200018701000930020701000930
+03000100093003930100085004860100085005710100085006560100021007410100067007620100
+02000829010002000849010002000869010002000889010002300909010004200932010002000974
+01000230099401000200101701000220103701000200105901000250107901000880110401000200
+11920100021012120100022012330100019012550100019012740100019012930100019013120100
+02101331010002101352010002101373010002401394010002201418010002101440010002401461
+01000210148501000230150601000210152901000170155000100060156702000180157302100180
+1591002000201609#^t501^nnomeeve^m1^r0^pNome do evento principal^eEvent name^sNom
+bre del evento principal#^t503^nlangeve^m1^r0^pIdioma oficial do evento^eEvent o
+fficial language^sLengua oficial del evento#^t505^nurleve^m0^r1#^t901^ndidia^m1^
+r0^pData de início do evento^eEvent initial date^sFecha de inicio del evento#^t9
+02^ndimes^m1^r0^pData de início do evento^eEvent initial date^sFecha de inicio d
+el evento#^t903^ndiano^m1^r0^pData de início do evento^eEvent initial date^sFech
+a de inicio del evento#^t904^ndfdia^m1^r0^pData de fim do evento^eEvent final da
+te^sFecha de fin del evento#^t905^ndfmes^m1^r0^pData de fim do evento^eEvent fin
+al date^sFecha de fin del evento#^t906^ndfano^m1^r0^pData de fim do evento^eEven
+t final date^sFecha de fin del evento#^t511^npubalvo^m0^r1#^t513^ntpevento^m1^r0
+^pTipo de evento^eEvent type^sTipo del evento#^t515^nloceve^m0^r0#^t700^nendeve^
+m0^r0#^t710^ncideve^m0^r0#^t720^ncepeve^m0^r0#^t730^nestadoeve^m0^r0#^t740^npais
+eve^m1^r0^pPaís^eCountry^sPaís#^t751^ndddeve^m0^r0#^t753^ntelnumeve^m0^r1#^t755^
+nfaxeve^m0^r1#^t760^nemaileve^m0^r1#^t770^nurlend^m0^r0#^t600^ndescritores^m0^r1
+#^t610^nresumo^m1^r1^pResumo da abrangência temática^eSubject coverage^sResumen 
+temático#^t620^nevepar^m0^r0#^t630^ninstsed^m0^r0#^t640^ninstprom^m0^r1#^t660^na
+bgeo^m0^r0#^t907^ndldia^m0^r0#^t908^ndlmes^m0^r0#^t909^ndlano^m0^r0#^t800^nendin
+fo^m0^r0#^t810^ncidinfo^m0^r0#^t820^ncepinfo^m0^r0#^t830^nestadoinfo^m0^r0#^t840
+^npaisinfo^m0^r0#^t851^ndddinfo^m0^r0#^t853^ntelnuminfo^m0^r1#^t855^nfaxinfo^m0^
+r1#^t860^nemailinfo^m0^r1#^t870^nurlinfo^m0^r0#^t900^nobs^m0^r1#DVBR-#^d19990908
+ 172813#^d19990908 172910#9##
+01439000000000637000450002000150000002000090001502000110002402000120003502000090
+00470200024000560200022000800200015001020200018001170200013001350200023001480200
+04000171020002900211020001500240020001100255020001400266020001300280020000900293
+02000130030202000150031502000180033002000090034802000250035702000260038202000120
+04080200011004200200011004310200021004420200020004630200015004830200020004980200
+02300518020002100541020001100562020002700573020000900600020001200609020001300621
+02000260063402000210066002000100068102000100069102000120070102000110071302000120
+0724020001300736020001300749020001400762020000900776020001000785020000600795#Ane
+stesiologia#Biologia#Bioquímica#Cardiologia#Cirurgia#Cirurgia cardiovascular#Cir
+urgia experimental#Clínica médica#Cirurgia plástica#Dermatologia#Diagnóstico por
+ imagem#Enfermidades infecciosas e parasitárias#Educação física e desportiva#End
+ocrinologia#Enfermagem#Epidemiologia#Farmacologia#Farmácia#Fisioterapia#Fonoaudi
+ologia#Gastroenterologia#Genética#Geriatria e gerontologia#Ginecologia e obstetr
+ícia#Hematologia#Homeopatia#Legislação#Medicina de urgência#Medicina do esporte#
+Medicina legal#Medicina preventiva#Medicina ortomolecular#Medicina veterinária#N
+efrologia#Neurologia e neurocirurgia#Nutrição#Odontologia#Oftalmologia#Ortopedia
+ e traumatologia#Otorrinolaringologia#Patologia#Pediatria#Pneumologia#Psicologia
+#Psiquiatria#Radioterapia#Reumatologia#Saúde pública#Urologia#Estudante#Outra##
+00335000000000133000450002000160000002000190001602000200003502000160005502000180
+0071020002200089020002400111020003100135020003500166#^pSr.^eMr.^sSr.#^pSra.^eMrs
+.^sSra.#^pSrta.^eMs.^sSrta.#^pDr.^eDr.^sDr.#^pDra.^eDr.^sDra.#^pProf.^eProf.^sPr
+of.#^pProfa.^eProf.^sProfa.#^pProf. Dr.^ePh. D.^sProf. Dr.#^pProfa. Dra.^ePh. D.
+^sProfa. Dra.##
+00339000000000109000450002000390000002000330003902000300007202000310010202000290
+0133020003400162020003300196#^cpt^pPortuguês^ePortuguese^sPortugués#^ces^pEspanh
+ol^eSpanish^sEspañol#^cen^pInglês^eEnglish^sInglés#^cfr^pFrancês^eFrench^sFrancé
+s#^cde^pAlemão^eGerman^sAlemán#^cit^pItaliano^eItalian^sItaliano#^cja^pJaponês^e
+Japanese^sJaponés##
+001700000000000610004500020003100000020004600031020003100077#^pNacional^eNationa
+l^sNacional#^pInternacional^eInternational^sInternacional#^pRegional^eRegional^s
+Regional##
+00959000000000181000450002000690000002000580006902000910012702000510021802000230
+02690200070002920200071003620200057004330200099004900200055005890200055006440200
+06300699020001500762#^sAssociações e sociedades médicas^nAssociações e sociedade
+s médicas#^sBiblioteca^nBibliotecas e outras unidades de informação#^sInstitutos
+, centros e fundações de pesquisa^nInstitutos, centros e fundações de pesquisa#^
+sClínicas e consultórios^nClínicas e consultórios#^sHospitais^nHospitais#^sInsti
+tuções de ensino e pesquisa^nInstituições de ensino e pesquisa#^sLaboratórios de
+ análises clínicas^nLaboratórios de análises clínicas#^sLaboratórios farmacêutic
+os^nLaboratórios farmacêuticos#^sOrgãos de política, coordenação e financiamento
+^nOrgãos de política, coordenação e financiamento#^sOrganismos governamentais^nO
+rganismos governamentais#^sOrganismos internacionais^nOrganismos internacionais#
+^sOrganismos não governamentais^nOrganismos não governamentais#^sOutra^nOutra##
+00512000000000193000450001100160000001300200001601500200003602100270005602300270
+00830250027001100310025001370330025001620350025001870400019002120500021002310600
+02200252070002300274080002100297#/dirade/images/#/dirade/images/eng/#/dirade/ima
+ges/spa/#../../dirade/index_por.htm#../../dirade/index_eng.htm#../../dirade/inde
+x_spa.htm#/dirade/us_index_por.htm#/dirade/us_index_eng.htm#/dirade/us_index_spa
+.htm#/cgi-bin/wxis.exe/#/bases/dir1/adolece/#/httpd/htdocs/dirade/#/httpd/cgi-bi
+n/dirade/#/bases/dir1/adolece/##
+00104000000000085000450001000030000002000040000303000040000704000040001105000030
+0015#on#off#off#off#on##
+00647000000000169000450001000360000002000040003603000060004004000330004605000220
+00790610081001010630081001820650081002630710038003440730038003820750038004200800
+01900458#Diretório de Especialistas / Adolec#ade#olade#http://www.bireme.br/bvs/
+adolec/#http://www.bireme.br/#http://localhost/cgi-bin/wxis/?IsisScript=dirade/d
+ir.xis&lang=p&dir_option=start#http://localhost/cgi-bin/wxis/?IsisScript=dirade/
+dir.xis&lang=e&dir_option=start#http://localhost/cgi-bin/wxis/?IsisScript=dirade
+/dir.xis&lang=s&dir_option=start#http://localhost/dirade/index_por.htm#http://lo
+calhost/dirade/index_eng.htm#http://localhost/dirade/index_spa.htm#tissiana@bire
+me.br##
+003660000000000730004500001000400000002007300004003014500077004007000222#STP#^pS
+istema em manutenção.^eSystem maintenance.^sSistema en mantenimiento.#^pTentar n
+ovamente após o término da manutenção.^eTry again after the end of maintenance.^
+sIntentar nuevamente depués del fin del mantenimiento.#^pRetorno previsto para:^
+eReturn expected to:^sRetorno esperado para:##
+004380000000000730004500001000400000002005700004003013100061004017200192#LCK#^pR
+egistro bloqueado.^eLock record.^sRegistro bloqueado.#^pO registro está bloquead
+o por outro usuário.^eThe record is locked by anoter user.^sEl registro está blo
+queado por otro usuario.#^pO tempo máximo de bloqueio de um registro é de 24 hor
+as.^eThe maximum period of a record lock is 24 hours.^sEl tiempo máximo de bloqu
+eo de un registro es de de 24 horas.##
+005400000000000730004500001000400000002007400004003017200078004021600250#IDT#^pI
+dentificador duplicado.^eDuplicate identity.^sIdentificador duplicado.#^pEsse id
+entifcador já está sendo utilizado por outro registro.^eThis identity is being u
+sed for another record.^sEse identificador ya está siendo usado por otro registr
+o.#^pRetorne ao menu principal e selecione novamente a opção "Novo Registro".^eR
+eturn to Main Menu and select again the "New Record" option.^sVuelva al menú pri
+ncipal y seleccione nuevamente la opción "Nuevo Registro".##
+005590000000000730004500001000400000002010100004003015600105004022400261#NSE#^pE
+xpressão de busca inexistente.^eInexistent search expression.^sExpresión de búsq
+ueda inexistente.#^pA presença da expressão de busca é obrigatória.^eThe search 
+expression existence is compulsory.^sLa presencia de la expresión de búsqueda es
+ obligatoria.#^pUse o botão "BACK" do seu browser e determine uma expressão de b
+usca.^eUse the BACK button of your browser and write a search expression.^sUse e
+l botón "BACK"(o "VOLVER") de su browser y escriba una expresión de búsqueda.##
+004870000000000730004500001000400000002006000004003014100064004020800205#NKY#^pR
+adical inexistente.^eInexistent root.^sRaiz inexistente.#^pNão há nenhum termo n
+o índice com esse radical.^eThere is no index term with this root.^sNo hay ningu
+na palabra en el índice con esa raiz.#^pUse o botão "BACK" do seu browser e dete
+rmine um novo radical.^eUse the BACK button of your browser and write a new root
+.^sUse el botón "BACK"(o "VOLVER") de su browser y escriba una expresión de búsq
+ueda.##
+00318000000000097000450000100060000000100060000600100060001200100060001800201380
+0024003005800162#LCK-1#LCK-2#LCK-3#LCK-4#^pO registro está sendo usado por outro
+ usuário.^ethe record being used by another user.^sEl registro está siendo usado
+ por otro usuario.#^pTente mais tarde.^eTry again later.^sIntente más tarde.##
+00692000000000229000450000100060000000100060000600100060001200100060001800100060
+00240010006000300010006000360010006000420010006000480010007000540010007000610010
+00700068001000700075002007900082003007600161004019500237005003000432#ERI-1#ERI-2
+#ERI-3#ERI-4#ERI-5#ERI-6#ERI-7#ERI-8#ERI-9#ERI-10#ERI-11#ERI-12#ERI-13#^pErro in
+terno do sistema.^eSystem internal error.^sError interno del sistema.#^pParar a 
+entrada de dados.^eTo stop data entry.^Parar la entrada de datos.#^pContatar o a
+dministrador do sistema (informar o código de erro).^Contact the system administ
+rator(to inform the error code).^sAvisar el administrador del sistema (informar 
+el código de error).#exibir email do administrador##
+00595000000000121000450000100060000000100060000600100060001200100060001800201660
+0024003005800190004019500248005003000443#EUS-1#EUS-2#EUS-3#EUS-4#^pO cadastramen
+tro de usuários está temporariamente suspenso.^eThe user registration is tempora
+rily suspended.^El registro de usuarios está temporalmente suspendido.#^pTente m
+ais tarde.^eTry again later.^sIntente más tarde.#^pContatar o administrador do s
+istema (informar o código de erro).^Contact the system administrator(to inform t
+he error code).^sAvisar el administrador del sistema (informar el código de erro
+r).#exibir email do administrador##
+00505000000000085000450000100040000000201350000400301640013900400860030300500300
+0389#BOL#^pErro na criação da base de dados online.^eError while creating online
+ data base.^sError en la creación de la base de datos en línea.#^pContatar setor
+ de desenvolvimento e suporte de software.^eContact software development and sup
+ort division.^Avisar la división de desarrollo y apoyo de software.#^pInformar o
+ código de erro.^eTo inform the error code.^sInformar el código de error.#exibir
+ email do administrador##
+00529000000000097000450000100060000000100060000600201380001200301650015000400860
+0315005003000401#IOL-1#IOL-2#^pErro na inversão da base de dados online.^eError 
+while inverting online data base.^sError en la inversión de la base de datos en 
+línea.#^pContatar setor de desenvolvimento e suporte de software.^eContact softw
+are development and suport division.^sAvisar la división de desarrollo y apoyo d
+e software.#^pInformar o código de erro.^eTo inform the error code.^sInformar el
+ código de error.#exibir email do administrador##
+00487000000000085000450000100040000000201160000400301650012000400860028500500300
+0371#ULB#^pErro no unlock da base de dados^eError while unlocking the data base^
+sError en el desbloqueo de la base de datos.#^pContatar setor de desenvolvimento
+ e suporte de software.^eContact software development and suport division.^sAvis
+ar la división de desarrollo y apoyo de software.#^pInformar o código de erro.^e
+To inform the error code.^sInformar el código de error.#exibir email do administ
+rador##
+00510000000000097000450000100060000000100060000600201190001200301650013100400860
+0296005003000382#IBA-1#IBA-2#^pErro na inversão da base de dados.^eError while i
+nverting the data base.^sError en la inversión de la base de datos.#^pContatar s
+etor de desenvolvimento e suporte de software.^eContact software development and
+ suport division.^sAvisar la división de desarrollo e apoyo de software.#^pInfor
+mar o código de erro.^eTo inform the error code.^sInformar el código de error.#e
+xibir email do administrador##
+00488000000000085000450000100040000000201170000400301650012100400860028600500300
+0372#DES#^pErro na desativação do sistema.^eError while disabling the system.^sE
+rror en la desactivatión de la base de datos.#^pContatar setor de desenvolviment
+o e suporte de software.^eContact software development and suport division.^sAvi
+sar la división de desarrollo e apoyo de software.#^pInformar o código de erro.^
+eTo inform the error code.^sInformar el código de error.#exibir email do adminis
+trador##
+00481000000000085000450000100040000000201100000400301650011400400860027900500300
+0365#ATV#^pErro na ativação do sistema.^eError while activing the system.^sError
+ en la activatión de la base de datos.#^pContatar setor de desenvolvimento e sup
+orte de software.^eContact software development and suport division.^sAvisar la 
+división de desarrollo e apoyo de software.#^pInformar o código de erro.^eTo inf
+orm the error code.^sInformar el código de error.#exibir email do administrador#
+#

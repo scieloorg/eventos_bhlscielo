@@ -1,0 +1,195 @@
+<html>
+              <!-- This panel generated from the developerWorks XML tag set for tutorials, Version 2.0.0.  (C) Copyright 2000, 2001 IBM Corporation.  All rights reserved. -->
+            <head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>Utilizando el Directorio de Eventos</title><style type="text/css"><!--
+      body                 { color: #000000; background-color: #ffffff; } 
+      dt                   { font-weight: bold; } 
+      code                 { font-family: Courier, monospace; font-size: +2; }
+      titleCode            { font-family: Courier, monospace; font-size: +4; }
+      ol.alpha             { list-style-type: upper-alpha; }
+      span.center          { text-align: center; }
+      span.right           { text-align: right; }
+      span.constant        { color: #990099; }
+      span.keyword         { color: #993333; }
+      span.function-name   { color: #666633; }
+      span.comment         { color: #666666; }
+      span.string          { color: #0000ff; }
+      span.variable-name   { color: #000066; }
+      span.type            { color: #006600; }
+      span.spacer          { font-size: 1pt; }
+      -->
+    </style></head><body bgcolor="ffffff"><script language="javascript">
+<!-- var emailAbstract="developerWorks is proud to present the Toot-O-Matic, an XML-based tool that uses XSLT stylesheets and Java code to convert an XML source file into a variety of text and binary outputs.  This tutorial is the documentation for the tool, covering installation, a tag guide, troubleshooting, and writing tips.";
+var justTitle="Administración Directorio de Eventos";
+var tutorialPrereqs="";
+var menu1blurb="Introducción"; 
+var menu2blurb="Características del Sistema"; 
+var menu3blurb="Utilizando el Directorio de Eventos"; 
+var menu4blurb="Más Informaciones y Sugerencias"; 
+
+      var browser = "x";
+      if (navigator.userAgent.indexOf("Mozilla/4") != -1) browser = "N3";
+      else if (navigator.userAgent.indexOf("Mozilla/3") != -1) browser = "N3";
+      else browser = "x";
+      
+      if (browser=="N3")
+      {
+    var menu1over=new Image(108,68); 
+var menu1out=new Image(108,68); 
+var menu2over=new Image(108,68); 
+var menu2out=new Image(108,68); 
+var menu3over=new Image(108,68); 
+var menu3out=new Image(108,68); 
+var menu4over=new Image(108,68); 
+var menu4out=new Image(108,68); 
+
+        var topmainover=new Image(77,15);
+        var topmainout=new Image(77,15);
+        var bottommainover=new Image(77,15);
+        var bottommainout=new Image(77,15);
+        var topsectionover=new Image(98,15);
+        var topsectionout=new Image(98,15);
+        var bottomsectionover=new Image(98,15);
+        var bottomsectionout=new Image(98,15);
+        var topfeedbackover=new Image(80,15);
+        var topfeedbackout=new Image(80,15);
+        var bottomfeedbackover=new Image(80,15);
+        var bottomfeedbackout=new Image(80,15);
+        var toppreviousover=new Image(77,15);
+        var toppreviousout=new Image(77,15);
+        var bottompreviousover=new Image(77,15);
+        var bottompreviousout=new Image(77,15);
+        var topnextover=new Image(60,15);
+        var topnextout=new Image(60,15);
+        var bottomnextover=new Image(60,15);
+        var bottomnextout=new Image(60,15);
+        var topnextsectionover=new Image(108,15);
+        var topnextsectionout=new Image(108,15);
+        var bottomnextsectionover=new Image(108,15);
+        var bottomnextsectionout=new Image(108,15);
+      
+    menu1over.src="imagemaster/himenu1.jpg"; 
+menu1out.src="imagemaster/menu1.jpg"; 
+menu2over.src="imagemaster/himenu2.jpg"; 
+menu2out.src="imagemaster/menu2.jpg"; 
+menu3over.src="imagemaster/himenu3.jpg"; 
+menu3out.src="imagemaster/menu3.jpg"; 
+menu4over.src="imagemaster/himenu4.jpg"; 
+menu4out.src="imagemaster/menu4.jpg"; 
+
+        var mainblurb="Main menu";
+        var sectionblurb="Section menu";
+        var feedbackblurb="Give feedback on this tutorial";
+        var previousblurb="Go to previous panel";
+        var nextblurb="Go to next panel";
+        var nextsectionblurb="Go to next section";
+
+        topmainover.src="../i/h-main.gif";
+        topmainout.src="../i/main.gif";
+        bottommainover.src="../i/h-main.gif";
+        bottommainout.src="../i/main.gif";
+        topsectionover.src="../i/h-section.gif";
+        topsectionout.src="../i/section.gif";      
+        bottomsectionover.src="../i/h-section.gif";
+        bottomsectionout.src="../i/section.gif";      
+        topfeedbackover.src="../i/h-feedback.gif";
+        topfeedbackout.src="../i/feedback.gif";
+        bottomfeedbackover.src="../i/h-feedback.gif";
+        bottomfeedbackout.src="../i/feedback.gif";
+        toppreviousover.src="../i/h-previous.gif";
+        toppreviousout.src="../i/previous.gif";
+        bottompreviousover.src="../i/h-previous.gif";
+        bottompreviousout.src="../i/previous.gif";
+        topnextover.src="../i/h-next.gif";
+        topnextout.src="../i/next.gif";
+        bottomnextover.src="../i/h-next.gif";
+        bottomnextout.src="../i/next.gif";
+        topnextsectionout.src="../i/nextsection.gif";
+        topnextsectionover.src="../i/h-nextsection.gif";
+        bottomnextsectionout.src="../i/nextsection.gif";
+        bottomnextsectionover.src="../i/h-nextsection.gif";
+      }
+      function iOut(image)
+      {
+        if (browser=="N3")document[image].src=eval(image + "out.src");
+      }
+      function iOver(image)
+      {
+        if (browser=="N3")document[image].src=eval(image + "over.src");
+      }
+      // -->
+    </script><script src="../i/emailfriend.js" language="javascript"></script><a href="#navskip"><img border="0" alt="Skip to main content" src="../i/c.gif"></a><table bgcolor="#003366" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td width="150"><img height="25" src="../i/masthead2_01.gif" alt="" width="150"></td><td width="150"><img height="25" src="../i/masthead2_02.gif" alt="" width="150"></td><td width="150"><img height="25" src="../i/masthead2_03.gif" alt="" width="150"></td><td align="right"><img src="../i/logos_01.gif" width="150" height="25"></td></tr><tr><td width="150"><img height="21" src="../i/masthead2_04.gif" alt="" width="150"></td><td width="150"><img height="21" src="../i/masthead2_05.gif" alt="" width="150"></td><td width="150"><img height="21" src="../i/masthead2_06.gif" alt="" width="150"></td><td align="right"><img src="../i/logos_02.gif" width="150" height="21"></td></tr></table><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><img src="imagemaster/masthead.jpg" alt="Administraci&oacute;n Directorio de Eventos"></td><td width="*" valign="bottom" align="right"><a border="0" href="eventos_admin_es.zip"><img alt="ZIP" border="0" src="../i/icon-zip.gif"></a><a border="0" href="eventos_admin_es-ltr.pdf"><img alt="PDF (letter)" border="0" src="../i/icon-pdf-ltr.gif"></a><a border="0" href="eventos_admin_es-a4.pdf"><img alt="PDF (A4)" border="0" src="../i/icon-pdf-a4.gif"></a></td></tr><tr><td height="2" colspan="2"><img height="2" width="1" src="../i/c.gif"></td></tr></table><TABLE border="0" cellpadding="0" cellspacing="0" width="100%"><TR><TD width="150" height="1" bgcolor="#000000" colspan="6"><IMG alt="" height="1" width="150" src="../i/c.gif"></TD></TR><TR><TD background="../i/sw-gold.gif"><a border="0" href="index.html" onMouseOver="iOver('topmain'); iOver('bottommain'); self.status=mainblurb; return true;" onMouseOut="iOut('topmain'); iOut('bottommain'); self.status=''; return true;"><img alt="Main menu" border="0" src="../i/main.gif" name="topmain"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topsection'); iOver('bottomsection'); self.status=sectionblurb; return true;" onMouseOut="iOut('topsection'); iOut('bottomsection'); self.status=''; return true;" href="index3.html"><img alt="Section menu" border="0" src="../i/section.gif" name="topsection"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topfeedback'); iOver('bottomfeedback'); self.status=feedbackblurb; return true;" onMouseOut="iOut('topfeedback'); iOut('bottomfeedback'); self.status=''; return true;" href="eventos_admin_es-4-1.html"><img alt="Feedback" border="0" src="../i/feedback.gif" name="topfeedback"></a></TD><TD width="100%" background="../i/sw-gold.gif"><img src="../i/c.gif"></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topprevious'); iOver('bottomprevious'); self.status=previousblurb; return true;" onMouseOut="iOut('topprevious'); iOut('bottomprevious'); self.status=''; return true;" href="eventos_admin_es-3-2.html"><img alt="Previous" border="0" src="../i/previous.gif" name="topprevious"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topnext'); iOver('bottomnext'); self.status=nextblurb; return true;" onMouseOut="iOut('topnext'); iOut('bottomnext'); self.status=''; return true;" href="eventos_admin_es-3-4.html"><img alt="Next" border="0" src="../i/next.gif" name="topnext"></a></TD></TR></TABLE><table bgcolor="ffffff" cellspacing="0" cellpadding="2" border="0" height="400" width="100%"><tr valign="bottom"><a name="navskip"></a><td height="25" colspan="4"><img border="0" height="25" width="562" src="imagemaster/titlebar3.jpg" alt="3. Utilizando el Directorio de Eventos"></td></tr><tr><td bgcolor="ffffff" width="15">&nbsp;</td><td bgcolor="ffffff" width="12">&nbsp;</td><td valign="top" align="left" bgcolor="ffffff" width="*"><p><br><table cellspacing="0" cellpadding="0" border="0"><tr><td width="90%"><font size="4" face="Verdana, Arial, Helvetica"><b>Editor</b></font></td><td width="200" align="right"><font size="1" face="Verdana, Arial, Helvetica"><nobr>    page 3 of 4</nobr></font></td></tr></table><br><br></p><font size="2" face="Verdana, Arial, Helvetica"><p xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">
+						<b>El Editor</b>
+					</p><ul><li>
+							<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">Mostrar</b>
+							<br>
+		Visualiza las informaciones del Evento, donde los datos son presentados en la Interface.
+		<li>
+								<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">Editar</b>
+								<br>
+								El usuario Editor puede editar los eventos: 
+								<ol xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">
+									<li>
+										<b>Estatus </b>
+										<br>
+		Para indicar el estatus de un evento, el usuario tendr&aacute; las opciones: <br>
+		Validado, No Validado, Indisponible, Marcado para Indisponibilizaci&oacute;n. </li>
+									<li>
+										<b>Nombre del Evento </b>
+										<br>
+		Se denomina el nombre del evento editado.</li>
+									<li>
+										<b>Fecha Inicial </b>
+										<br>
+		Se especifica la fecha en que inicia el evento, en a&ntilde;o, mes y d&iacute;a.</li>
+									<li>
+										<b>Fecha Final </b>
+										<br>
+		Se especifica la fecha del t&eacute;rmino del evento. <br>
+		Si el evento tiene la duraci&oacute;n de apenas un d&iacute;a, entonces se repite la fecha insertada en Fecha Inicial.</li>
+									<li>
+										<b>URL do Evento </b>
+										<br>
+		Insertaci&oacute;n de la direcci&oacute;n del evento en la Web, si es que existe.</li>
+									<li>
+										<b>Ciudad / Pa&iacute;s </b>
+										<br>
+		Indica cual es la ciudad y pa&iacute;s del evento.</li>
+									<li>
+										<b>Correo electr&oacute;nico / Otras formas de contacto </b>
+										<br>
+		Indica el correo electr&oacute;nico u otras formas de contacto para comunicarse con los representantes o responsables por el evento.</li>
+									<li>
+										<b>Idioma Oficial </b>
+										<br>
+		Indica en cual idioma ser&aacute; presentado el evento.</li>
+									<li>
+										<b>Tipo de Evento </b>
+										<br>
+		Se especifica, entre las opciones presentadas, cual es el tipo de evento.</li>
+									<li>
+										<b>P&uacute;blico Objetivo</b>
+										<br>
+		Se usa este campo para apuntar al p&uacute;blico objetivo al cual el evento es dirigido.</li>
+									<li>
+										<b>Temas Espec&iacute;ficos/ &Aacute;rea Tem&aacute;tica </b>
+										<br>
+		Este campo indica cuales temas y &aacute;reas ser&aacute;n abordados en el evento.</li>
+									<li>
+										<b>Observaciones</b>
+										<br>
+		Campo libre para disponibilizar otras informaciones sobre el evento.</li>
+								</ol>
+							</li>
+						</li><li>
+							<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">Eliminar</b>
+							<br>
+		Elimina el evento al hacer un clic en "Confirmar", o regresa a la p&aacute;gina inicial y mantiene el evento al hacer un clic en "Regresar".
+</li><li>
+							<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">B&uacute;squeda</b>
+							<br>
+			Realiza b&uacute;squedas en la base de datos alimentada por el usuario Documentalista y gerenciada por el usuario Editor.<br>
+						</li><li>
+							<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">Visualiza n&uacute;mero de la ocurrencia, fecha, estatus de la validaci&oacute;n de los eventos</b>
+						</li><li>
+							<b xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance">Visita URL del evento </b>(si existe)</li></ul><br></font></td></tr></table><TABLE border="0" cellpadding="0" cellspacing="0" width="100%"><TR><TD background="../i/sw-gold.gif"><a border="0" href="index.html" onMouseOver="iOver('topmain'); iOver('bottommain'); self.status=mainblurb; return true;" onMouseOut="iOut('topmain'); iOut('bottommain'); self.status=''; return true;"><img alt="Main menu" border="0" src="../i/main.gif" name="bottommain"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topsection'); iOver('bottomsection'); self.status=sectionblurb; return true;" onMouseOut="iOut('topsection'); iOut('bottomsection'); self.status=''; return true;" href="index3.html"><img alt="Section menu" border="0" src="../i/section.gif" name="bottomsection"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topfeedback'); iOver('bottomfeedback'); self.status=feedbackblurb; return true;" onMouseOut="iOut('topfeedback'); iOut('bottomfeedback'); self.status=''; return true;" href="eventos_admin_es-4-1.html"><img alt="Feedback" border="0" src="../i/feedback.gif" name="bottomfeedback"></a></TD><TD width="100%" background="../i/sw-gold.gif"><img src="../i/c.gif"></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topprevious'); iOver('bottomprevious'); self.status=previousblurb; return true;" onMouseOut="iOut('topprevious'); iOut('bottomprevious'); self.status=''; return true;" href="eventos_admin_es-3-2.html"><img alt="Previous" border="0" src="../i/previous.gif" name="bottomprevious"></a></TD><TD background="../i/sw-gold.gif"><a border="0" onMouseOver="iOver('topnext'); iOver('bottomnext'); self.status=nextblurb; return true;" onMouseOut="iOut('topnext'); iOut('bottomnext'); self.status=''; return true;" href="eventos_admin_es-3-4.html"><img alt="Next" border="0" src="../i/next.gif" name="bottomnext"></a></TD></TR><TR><TD width="150" height="1" bgcolor="#000000" colspan="6"><IMG alt="" height="1" width="150" src="../i/c.gif"></TD></TR></TABLE><table cellpadding="0" cellspacing="0" border="0" width="100%"><tr bgcolor="#003366"><td class="footer"><font face="Arial, Verdana" color="#ffffff" size="2">   
+        Preparados por TIS/BIREME (<a target="_blank" href="http://www.bireme.br/tis/" style="text-decoration: none; color: #ffff00;" class="footer">http://www.bireme.br/tis/</a>)</font></td></tr></table></body></html>

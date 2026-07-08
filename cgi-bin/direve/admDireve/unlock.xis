@@ -1,0 +1,132 @@
+<!--
+
+unlock.xis
+
+By Roberta M Takenaka
+Last update: 28.05.2002
+Description:
+        1.a) Unlock the database and/or its records
+	1.b) Generate the xml file statusXML
+        2) Return a xml file as output
+
+Parameters:
+        db - database fullpath or its alias
+	statusXML - xml file that contains the current database and its record status
+	op - identify which operation will be executed:
+		no value -> it executes 1.a
+		STATUS -> it executes 1.b 
+	mfn - optional
+-->
+<IsisScript name="unlock">
+
+
+<section name="unlock">
+	<field action="cgi" tag="9990">mfn</field>
+	<field action="cgi" tag="9999">debug</field>
+	<display><pft>if v9999='' then 'Content-type: text/xml'/# else 'Content-type: text/plain'/# fi</pft></display>
+	<display><pft>if v9999='' then '<?xml version="1.0" encoding="ISO-8859-1"?>'/ fi</pft></display>
+	<trace><pft>if v9999='' then 'xOn' else 'On' fi</pft></trace>
+
+	<include>direve/path_translated.xis</include>
+	<include>direve/admDireve/cipar.xis</include>
+
+<!--
+	<parm name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/admDireve/pft/cipar.pft'/</pft></parm>
+	<parm name="cipar"><pft>@CIPAR.PFT</pft></parm>
+-->
+	<field action="cgi" tag="2002">db</field>
+	<field action="cgi" tag="2003">statusXML</field>
+	<field action="cgi" tag="8000">op</field>
+
+	<field action="replace" tag="8001">0</field>
+	<field action="replace" tag="8002">0</field>
+
+	<field action="replace" tag="8200"><pft>'<result function="statusdb">'/</pft></field>	
+
+	<flow action="jump"><pft>v8000</pft></flow>
+
+
+	<!-- Unlock database / records -->
+	<file action="unlock" type="database"><pft>v2002</pft></file>
+
+	<do task="mfnrange">
+		<parm name="db"><pft>v2002</pft></parm>
+		<parm name="fst"><pft>cat(v2002,'.fst')</pft></parm>
+		<parm name="from"><pft>v9990</pft></parm>
+		<parm name="count"><pft>if p(v9990) then '1' fi</pft></parm>
+		<parm name="stw"><pft>cat(v2002,'.stw')</pft></parm>
+
+		<field action="define" tag="1103">Isis_Total</field>
+		<loop>
+			<field action="import" tag="list">2002</field>
+			<field action="import" tag="list">8001,8002</field>
+			
+			<do task="update">
+				<parm name="db"><pft>v2002</pft></parm>
+				<parm name="mfn"><pft>mfn</pft></parm>
+				<parm name="expire">0</parm>
+                                <parm name="lockid"><pft>getenv('REMOTE_ADDR')</pft></parm>
+                                <field action="define" tag="1101">Isis_Lock</field>
+                                <field action="define" tag="1102">Isis_Status</field>
+
+				<update>
+				   	<write>Unlock</write>
+				<field action="export" tag="list">1102</field>
+				</update>
+			</do>
+			<field action="replace" tag="8001"><pft>if v1102='0' then f(val(v8001)+1,1,0) fi</pft></field>
+			<field action="replace" tag="8002"><pft>if v1102='-2' then f(val(v8002)+1,1,0) fi</pft></field>
+			<field action="export" tag="list">8001,8002</field>
+		</loop>
+	</do>
+
+	<flow action="jump">END</flow>
+
+
+	<label>STATUS</label>	
+	<!-- Check the locked and unlocked records and database status -->
+
+	<do task="mfnrange">
+		<parm name="db"><pft>v2002</pft></parm>
+		<parm name="fst"><pft>cat(v2002,'.fst')</pft></parm>
+		<parm name="stw"><pft>cat(v2002,'.stw')</pft></parm>
+
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1103">Isis_Total</field>
+
+
+		<loop>
+			<field action="import" tag="list">8001,8002</field>
+			<field action="replace" tag="8001"><pft>if v1102='0' then f(val(v8001)+1,1,0) fi</pft></field>
+			<field action="replace" tag="8002"><pft>if v1102='-2' then f(val(v8002)+1,1,0) fi</pft></field>
+			<field action="export" tag="list">8001,8002</field>
+		</loop>
+	</do>
+
+	<label>END</label>
+	<!-- Write and show the xml file that contains the database and records status -->
+
+	<field action="statusdb" tag="1200"><pft>v2002</pft></field>
+	<field action="replace" tag="8010"><pft>f(val(v1200^d)+val(v1200^e),1,0)</pft></field>
+
+	<field action="add" tag="8200"><pft>
+		'<message>'/,
+		'	<item type="statusdb">',if val(v8010)>0 then 'locked' else 'unlocked' fi,'</item>'/,
+		'	<item type="locked">',v8002,'</item>'/,
+		'	<item type="unlocked">',v8001,'</item>'/,
+		'	<item type="isis-total">',v1103,'</item>'/,
+		'	<item type="return">',v8002,'</item>'/,
+		'</message>'/,
+		'</result>'/
+	</pft></field>	
+
+
+	<file action="create" type="output"><pft>v2003</pft></file>	
+	<file action="append" type="output"><pft>v2003</pft></file>
+	<display><pft>v8200</pft></display>				
+	<file action="close" type="output"><pft>v2003</pft></file>
+	
+	<display><pft>v8200</pft></display>				
+</section>
+
+</IsisScript>

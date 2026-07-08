@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+<fo:layout-master-set>
+<fo:simple-page-master master-name="first" margin-top="75pt" margin-bottom="25pt" page-width="8.5in" page-height="11in" margin-left="75pt" margin-right="75pt">
+<fo:region-body margin-bottom="50pt"/>
+<fo:region-after extent="25pt"/>
+</fo:simple-page-master>
+<fo:simple-page-master master-name="main" margin-top="25pt" margin-bottom="25pt" page-width="8.5in" page-height="11in" margin-left="75pt" margin-right="75pt">
+<fo:region-before extent="25pt"/>
+<fo:region-body margin-bottom="50pt" margin-top="50pt"/>
+<fo:region-after extent="25pt"/>
+</fo:simple-page-master>
+<fo:page-sequence-master master-name="standard">
+<fo:repeatable-page-master-alternatives>
+<fo:conditional-page-master-reference page-position="first" master-name="first"/>
+<fo:conditional-page-master-reference odd-or-even="any" master-name="main"/>
+</fo:repeatable-page-master-alternatives>
+</fo:page-sequence-master>
+</fo:layout-master-set>
+<fo:page-sequence master-name="standard">
+<fo:static-content flow-name="xsl-region-before">
+<fo:block text-align-last="end" font-size="10pt">
+<fo:table>
+<fo:table-column column-width="350pt"/>
+<fo:table-column column-width="75pt"/>
+<fo:table-body>
+<fo:table-row>
+<fo:table-cell>
+<fo:block text-align="start">Presentado por TIS</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block font-family="monospace" text-align="end">www.bireme.br/tis</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+</fo:block>
+</fo:static-content>
+<fo:static-content flow-name="xsl-region-after">
+<fo:block text-align-last="end" font-size="10pt">
+<fo:table>
+<fo:table-column column-width="350pt"/>
+<fo:table-column column-width="75pt"/>
+<fo:table-body>
+<fo:table-row>
+<fo:table-cell>
+<fo:block text-align="start">Administración Directorio de Eventos</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block text-align="end">Página <fo:page-number/>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+</fo:block>
+</fo:static-content>
+<fo:flow flow-name="xsl-region-body">
+<fo:block text-align="center" font-weight="bold" font-size="24pt" line-height="27pt" space-after.optimum="18pt">Administración Directorio de Eventos</fo:block>
+<fo:block text-align="center" font-size="14pt" line-height="17pt" space-after.optimum="12pt">Presentado por TIS</fo:block>
+<fo:block font-family="monospace" font-weight="bold" text-align="center" font-size="14pt" line-height="17pt" space-after.optimum="24pt">www.bireme.br/tis</fo:block>
+<fo:block>
+<fo:leader space-after.optimum="18pt" leader-pattern="rule"/>
+</fo:block>
+<fo:block text-align="start" font-size="18pt" line-height="21pt" space-after.optimum="12pt">Tabla de Contenidos</fo:block>
+<fo:block space-after.optimum="6pt" font-size="8pt" line-height="11pt">
+Si este documento esta en la versión on-line, usted puede hacer un clique en uno de los tópicos siguientes, que están directamente linkados a su respectiva sección.
+    </fo:block>
+<fo:table space-after.optimum="12pt" space-before.optimum="6pt">
+<fo:table-column column-width="400pt"/>
+<fo:table-column column-width="25pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell>
+<fo:block text-align="start" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec1">1. Introducción</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block text-align-last="end" text-align="end" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec1">
+<fo:page-number-citation ref-id="sec1"/>
+</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell>
+<fo:block text-align="start" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec2">2. Características del Sistema</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block text-align-last="end" text-align="end" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec2">
+<fo:page-number-citation ref-id="sec2"/>
+</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell>
+<fo:block text-align="start" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec3">3. Utilizando el Directorio de Eventos</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block text-align-last="end" text-align="end" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec3">
+<fo:page-number-citation ref-id="sec3"/>
+</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell>
+<fo:block text-align="start" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec4">4. Más Informaciones y Sugerencias</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+<fo:table-cell>
+<fo:block text-align-last="end" text-align="end" space-after.optimum="3pt" font-size="14pt" line-height="17pt">
+<fo:basic-link color="blue" internal-destination="sec4">
+<fo:page-number-citation ref-id="sec4"/>
+</fo:basic-link>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block text-align="start" font-size="18pt" line-height="21pt" space-after.optimum="12pt" break-before="page" id="sec1">Sección 1. Introducción</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt">Introducción</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+					Este tutorial es destinado al uso del sitio de Administración del Directorio de Eventos.
+					</fo:block>
+<fo:block space-after.optimum="14pt">
+Son especificaciones simple sobre el sistema, desarrolladas para mostrar el funcionamiento de la administración del contenido de Interface.
+			</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block text-align="start" font-size="18pt" line-height="21pt" space-after.optimum="12pt" break-before="page" id="sec2">Sección 2. Características del Sistema</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt">Características de Administración</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">La administración del sitio de eventos cuenta con tres tipos de administradores distintos, que operan las interfaces de acuerdo con funciones específicas. Cada administrador gerencía solamente los datos disponibles a su condición en el sistema. Ellos son:
+			<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:basic-link color="blue" internal-destination="link1">Documentalista</fo:basic-link>
+<fo:basic-link color="blue" internal-destination="link1"/>
+								<fo:inline/>
+			El documentalista solamente alimenta la base de datos, sin modificar el estatus de las informaciones, si están disponibles o no en la Interface.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:basic-link color="blue" internal-destination="link2">Editor</fo:basic-link>
+<fo:basic-link color="blue" internal-destination="link2"/>
+								<fo:inline/>
+			El editor posee las mismas funciones del documentalista y administra el estatus de las informaciones de la Web, validando o no las informaciones para la Interface del Directorio de Eventos.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:basic-link color="blue" internal-destination="link3">Administrador</fo:basic-link>
+<fo:basic-link color="blue" internal-destination="link3"/>
+								<fo:inline/>
+			El administrador puede activar/desactivar el sistema, crear la copia de seguridad e invertidos, pero no administra o alimenta la base de datos.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+					</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block>
+<fo:leader space-after.optimum="6pt" leader-pattern="rule"/>
+</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt">Requisitos de Funcionamiento</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+			Para la utilización de esta herramienta de Administración del Directorios de Eventos, es necesario:</fo:block>
+<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Poseer el Internet Explorer versión 5.5 o superior;</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Tener conección con Internet;</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Ser un usuario cadastrado y poseer una contraseña de acceso.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+<fo:block space-after.optimum="14pt">A seguir están descriptos los usuarios y sus respectivas contraseñas, necesarias para entrar en el sistema de Administración. Posteriormente estos datos deberán ser alterados por el administrador del sistema del Directorio de Eventos:</fo:block>
+<fo:block space-after.optimum="14pt">
+						<fo:table space-after.optimum="15pt">
+<fo:table-column column-width="100pt"/>
+<fo:table-column column-width="100pt"/>
+<fo:table-column column-width="100pt"/>
+<fo:table-body>
+<fo:table-row>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block font-weight="bold">Tipo</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block font-weight="bold">Usuario</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block font-weight="bold">Contraseña</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>Documentalista</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>doc</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>doc</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>Editor</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>edi</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>edi</fo:block>
+</fo:table-cell>
+</fo:table-row>
+<fo:table-row>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>Administrador</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>adm</fo:block>
+</fo:table-cell>
+<fo:table-cell border-style="solid" border-color="black" border-width="1pt">
+<fo:block>adm</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+					</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block>
+<fo:leader space-after.optimum="6pt" leader-pattern="rule"/>
+</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt">Funcionalidades</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+			El Directorio de Eventos puede:			
+			</fo:block>
+<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Crear, editar y eliminar informaciones de eventos;</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Realizar búsquedas y presentar los resultados;</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Administrar las informaciones de eventos (publicados y no publicados);</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Administrar el banco de datos de los eventos (copia de seguridad, inversión, etc).</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block text-align="start" font-size="18pt" line-height="21pt" space-after.optimum="12pt" break-before="page" id="sec3">Sección 3. Utilizando el Directorio de Eventos</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt">Uso de Interface</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+				La herramienta Administración de Directorio de Eventos es destinada a las empresas e instituciones que utilizan y crean bases de datos de eventos. Los administradores de estas bases y del contenido de la Interface de Eventos podrán disponibilizarlas en un sitio, para cualquier usuario. 
+				</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block>
+<fo:leader space-after.optimum="6pt" leader-pattern="rule"/>
+</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt" id="link1">Documentalista</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+			El sitio de Administración del Directorio de Eventos es administrado por 3 usuarios: <fo:inline font-weight="bold">Documentalista</fo:inline>, <fo:inline font-weight="bold">Editor</fo:inline> y <fo:inline font-weight="bold">Administrador</fo:inline>. Cada cual tendrá una función en el sistema, a fin de que el gerenciamiento de datos y las informaciones estén organizados en las bases de datos de eventos.
+			</fo:block>
+<fo:block space-after.optimum="14pt">
+						<fo:inline font-weight="bold">El Documentalista</fo:inline>
+					</fo:block>
+<fo:inline font-weight="bold">Insertación de Nuevos Eventos</fo:inline>
+<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Nombre del Evento </fo:inline>
+							<fo:inline/>
+		Se denomina el nombre del evento editado.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Fecha Inicial </fo:inline>
+							<fo:inline/>
+		Se especifica la fecha en que inicia el evento, en año, mes y día.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Fecha Final </fo:inline>
+							<fo:inline/>
+		Se especifica la fecha del término del evento. <fo:inline/>
+		Si el evento tiene la duración de apenas un día, entonces se repite la fecha insertada en Fecha Inicial.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">URL del Evento </fo:inline>
+							<fo:inline/>
+		Insertación de la dirección del evento en la Web, si es que existe.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Ciudad / País </fo:inline>
+							<fo:inline/>
+		Indica cual es la ciudad y el país del evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+<fo:block space-after.optimum="14pt">También ejerce las funciones:</fo:block>
+<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Mostrar</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Editar</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Eliminar<fo:inline/>
+		Que serán presentadas en la próxima sección, ya que son funciones también del Editor.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+<fo:block space-after.optimum="14pt">Informaciones complementares a estas, podrán ser insertadas por el propio Documentalista o por el usuario Editor.</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block>
+<fo:leader space-after.optimum="6pt" leader-pattern="rule"/>
+</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt" id="link2">Editor</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+						<fo:inline font-weight="bold">El Editor</fo:inline>
+					</fo:block>
+<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Mostrar</fo:inline>
+							<fo:inline/>
+		Visualiza las informaciones del Evento, donde los datos son presentados en la Interface.
+		
+								<fo:inline font-weight="bold">Editar</fo:inline>
+								<fo:inline/>
+								El usuario Editor puede editar los eventos: 
+								<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">1. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Estatus </fo:inline>
+										<fo:inline/>
+		Para indicar el estatus de un evento, el usuario tendrá las opciones: <fo:inline/>
+		Validado, No Validado, Indisponible, Marcado para Indisponibilización. </fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">2. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Nombre del Evento </fo:inline>
+										<fo:inline/>
+		Se denomina el nombre del evento editado.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">3. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Fecha Inicial </fo:inline>
+										<fo:inline/>
+		Se especifica la fecha en que inicia el evento, en año, mes y día.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">4. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Fecha Final </fo:inline>
+										<fo:inline/>
+		Se especifica la fecha del término del evento. <fo:inline/>
+		Si el evento tiene la duración de apenas un día, entonces se repite la fecha insertada en Fecha Inicial.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">5. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">URL do Evento </fo:inline>
+										<fo:inline/>
+		Insertación de la dirección del evento en la Web, si es que existe.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">6. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Ciudad / País </fo:inline>
+										<fo:inline/>
+		Indica cual es la ciudad y país del evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">7. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Correo electrónico / Otras formas de contacto </fo:inline>
+										<fo:inline/>
+		Indica el correo electrónico u otras formas de contacto para comunicarse con los representantes o responsables por el evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">8. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Idioma Oficial </fo:inline>
+										<fo:inline/>
+		Indica en cual idioma será presentado el evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">9. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Tipo de Evento </fo:inline>
+										<fo:inline/>
+		Se especifica, entre las opciones presentadas, cual es el tipo de evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">10. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Público Objetivo</fo:inline>
+										<fo:inline/>
+		Se usa este campo para apuntar al público objetivo al cual el evento es dirigido.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">11. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Temas Específicos/ Área Temática </fo:inline>
+										<fo:inline/>
+		Este campo indica cuales temas y áreas serán abordados en el evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block text-align="end">12. </fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+										<fo:inline font-weight="bold">Observaciones</fo:inline>
+										<fo:inline/>
+		Campo libre para disponibilizar otras informaciones sobre el evento.</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+							
+						</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Eliminar</fo:inline>
+							<fo:inline/>
+		Elimina el evento al hacer un clic en "Confirmar", o regresa a la página inicial y mantiene el evento al hacer un clic en "Regresar".
+</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Búsqueda</fo:inline>
+							<fo:inline/>
+			Realiza búsquedas en la base de datos alimentada por el usuario Documentalista y gerenciada por el usuario Editor.<fo:inline/>
+						</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Visualiza número de la ocurrencia, fecha, estatus de la validación de los eventos</fo:inline>
+						</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+							<fo:inline font-weight="bold">Visita URL del evento </fo:inline>(si existe)</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block>
+<fo:leader space-after.optimum="6pt" leader-pattern="rule"/>
+</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt" id="link3">Administrador</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+						<fo:inline font-weight="bold">El Administrador</fo:inline>
+					</fo:block>
+<fo:block space-after.optimum="14pt">
+			El usuario Administrador puede realizar las siguientes tareas en el Directorio de Eventos:
+			<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Activar/desactivar el sistema</fo:inline>
+								<fo:inline/>
+			Al activar o desactivar el sistema, el usuario recibirá un mensaje, para que lo seleccionado sea certificado: <fo:inline/>
+								<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Activado: Sistema Activado</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Desactivado: Sistema en Mantenimiento</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+							</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Hacer la copia de seguridad</fo:inline>
+								<fo:inline/>
+			Genera la copia de seguridad de la base de datos actual e informa la dirección donde será grabada:<fo:inline/>
+								<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Ejemplos de creación de la copia de seguridad de las bases de datos:	<fo:inline/>				/home/diradm/www/bases/backup/2002052/online_200205270942<fo:inline/>
+					Donde la copia de seguridad de la base de datos online será grabada como online_año mes día hora minuto en que la copia de seguridad fue solicitada.					<fo:inline/>
+					/home/diradm/www/bases/backup/2002052/direve_200205270942<fo:inline/>
+					Donde la copia de seguridad de la base de datos direve será grabada como direve_año mes día hora minuto en que la copia de seguridad fue solicitada.	</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+							</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Crear el invertido</fo:inline>
+								<fo:inline/>
+			Genera los archivos invertidos de la base de datos.
+			</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Publicar</fo:inline>
+								<fo:inline/>
+			Publica los eventos validados por el usuario Editor, haciendo una copia de seguridad de la base online actual antes de actualizarla.<fo:inline/>
+								<fo:list-block space-after.optimum="14pt" provisional-label-separation="0.15cm" provisional-distance-between-starts="0.4cm">
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>Ejemplo de publicación de los eventos validados:<fo:inline/>
+					/home/diradm/www/bases/backup/2002052/online_200205270946<fo:inline/>
+						El nombre de los archivos de la copia de seguridad serán grabados como online_año mes día hora minuto en que fue publicado.					</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+							</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Búsqueda</fo:inline>
+								<fo:inline/>
+			Realiza búsquedas en la base de datos alimentada por los usuarios Documentalista y gerenciada por los usuarios de tipo Editor.<fo:inline/>
+							</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Visualiza número de ocurrencia, fecha, estatus da validación y registro de los eventos, aparte de los números de registros bloqueados y no bloqueados</fo:inline>
+							</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+<fo:list-item start-indent="0.5cm">
+<fo:list-item-label>
+<fo:block>*</fo:block>
+</fo:list-item-label>
+<fo:list-item-body>
+<fo:block>
+								<fo:inline font-weight="bold">Visita URL del evento </fo:inline>(si existe)</fo:block>
+</fo:list-item-body>
+</fo:list-item>
+</fo:list-block>
+					</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+<fo:block text-align="start" font-size="18pt" line-height="21pt" space-after.optimum="12pt" break-before="page" id="sec4">Sección 4. Más Informaciones y Sugerencias</fo:block>
+<fo:table space-before.optimum="6pt">
+<fo:table-column column-width="425pt"/>
+<fo:table-body>
+<fo:table-row space-before.optimum="3pt">
+<fo:table-cell vertical-align="middle">
+<fo:block text-align="start" keep-with-next.within-page="always" space-after.optimum="9pt" font-size="18pt" line-height="21pt" id="feedback-panel">Más Informaciones y Sugerencias</fo:block>
+<fo:block text-align="start" line-height="14pt" font-size="11pt">
+<fo:block space-after.optimum="14pt">
+			La BIREME/OPS/OMS está comprometida con el desarrollo permanente de las herramientas que facilitan la interacción de quien trabaja con salud. Por tanto, sus comentarios y sugerencias son muy importantes para nosotros.
+			</fo:block>
+<fo:block space-after.optimum="14pt">
+			Se tiene cualquier duda, sugerencias u opinión sobre el uso del sistema, envie sus datos y comentarios para: Soporte On-line.</fo:block>
+</fo:block>
+</fo:table-cell>
+</fo:table-row>
+</fo:table-body>
+</fo:table>
+</fo:flow>
+</fo:page-sequence>
+</fo:root>

@@ -1,0 +1,7 @@
+/* 2001 contém a data mínima, no formato ISO: AAAAMMDD */
+
+if v507.8 >= v2001.8 then
+	if p(v610) then
+		(mpu,v610.40,mpl,'^i',v610.40,'^c',v610.30,'/(610)'/)
+	fi
+fi

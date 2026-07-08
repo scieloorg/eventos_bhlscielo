@@ -1,0 +1,40 @@
+<!--
+File Name: pt_message.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Em portugues.
+Dependendo da função, mensagens de erro ou sucesso para o IsisStatus 
+(v1102) este e chamadoem cada uma das funções. (insert, update ou delete).
+-->
+
+	<field action="replace" tag="8002">OK</field>
+	<flow action="jump"><pft>v1104,'_',v1111</pft></flow>
+
+	<label>pt_MSG_UPDATE</label>
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Erro ao gravar, tente novamente!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Evento editado com sucesso!' fi</pft></field>
+	
+	<flow action="jump">END_MESSAGE</flow>
+
+
+
+	<label>pt_MSG_DELETE</label>
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Erro ao eliminar o registro, tente novamente!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Evento eliminado com sucesso!' fi</pft></field>
+	
+	<flow action="jump">END_MESSAGE</flow>
+
+
+
+	<label>pt_MSG_INSERT</label>
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Erro ao inserir novo registro, tente novamente!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Sugestão de Evento enviada com sucesso!
+            Após a confirmação dos dados e validação, o registro do evento será disponibilizado no Diretório de Eventos da BVS.' fi</pft></field>	
+	<flow action="jump">END_MESSAGE</flow>
+
+        <label>pt_mfn_null</label>
+		<field action="replace" tag="8010"><pft>'Registro não existe'</pft></field>
+	<flow action="jump">END_MESSAGE</flow>

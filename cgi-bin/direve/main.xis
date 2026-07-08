@@ -1,0 +1,177 @@
+<IsisScript name="main event directory">
+<function name="list" action="replace" tag="1">
+	<display><pft>'<',v1^a,'>'/</pft></display>
+
+	<list action="delete">*</list>
+
+	<do task="mfnrange">
+		<parm name="db"><pft>v1^d</pft></parm>
+		<parm name="gizmo">
+			<pft>
+				'GIZMO_XML'/
+				'GIZMO_CRLF'/
+
+				v1^b/
+			</pft>
+		</parm>
+		<field action="replace" tag="2001"><pft>s(date).8</pft></field>
+		<flow action="jump"><pft>mpu,v1^c</pft></flow>
+
+		<label>DATE</label>
+		<field action="replace" tag="2001">00000000</field>
+		<loop>
+			<field action="cgi" tag="2000">lang</field>
+			<field action="import" tag="2001">2001</field>
+			<list action="load" type="freq"><pft>@LOAD-DATE.PFT</pft></list>
+		</loop>
+		<flow action="skip">Quit</flow>
+
+		<label>SUBJECT</label>
+		<field action="replace" tag="2001">00000000</field>
+
+		<label>SUBJECT-CURRENT</label>
+		<loop>
+			<field action="cgi" tag="2000">lang</field>
+			<field action="import" tag="2001">2001</field>
+			<list action="load" type="freq"><pft>@LOAD-SUBJECT.PFT</pft></list>
+		</loop>
+		<flow action="skip">Quit</flow>
+
+	</do>
+
+	<do task="list">
+		<field action="define" tag="2301">Isis_Item</field>
+		<field action="define" tag="2302">Isis_Value</field>
+		
+		<parm name="isisxml style">2</pft></parm>
+		<parm name="isisxml table">
+			<pft>
+				'root=item'/
+				'2300 cod'/
+				'2301 name'/
+				'2302 value'/
+				'2311 name-link'/
+			</pft>
+		</parm>
+
+		<loop>
+			<field action="replace" tag="2300"><pft>v2301^c</pft></field>
+			<field action="replace" tag="2301"><pft>v2301^i</pft></field>
+			<field action="replace" tag="2311"><pft>replace(v2301,' ','+')</pft></field>
+			<display><isisxml>*</isisxml></display>
+		</loop>
+
+	</do>
+
+	<display><pft>'</',v1^a,'>'/</pft></display>				
+
+</function>
+
+<function name="next-events" action="replace" tag="1">
+
+	<display><pft>'<',v1^a,'>'/</pft></display>
+
+	<do task="keyrange">
+		<parm name="db"><pft>v1^d</pft></parm>
+		
+		<field action="cgi" tag="2001">date</field>
+		<field action="replace" tag="2001"><pft>if a(v2001) then s(date).8 fi</pft></field>
+
+		<parm name="from"><pft>'DATE=',v2001</pft></parm>
+		<parm name="to"><pft>'DATE=Z'</pft></parm>	
+		<parm name="count">10</parm>
+      <parm name="posttag">507</parm>
+
+		<field action="define" tag="1001">Isis_Current</field>
+		<field action="define" tag="3001">Isis_Key</field>
+		<field action="define" tag="3002">Isis_Postings</field>
+		<field action="define" tag="3003">Isis_Posting</field>
+
+		<loop>
+			<field action="import" tag="list">1</field>
+			<do task="mfnrange">
+				<parm name="db"><pft>v1^d</pft></parm>
+				<parm name="gizmo"><pft>v1^b</pft></parm>
+				<parm name="from"><pft>v3003^m</pft></parm>
+				<parm name="count">1</parm>
+				<parm name="isisxml style">2</pft></parm>
+				<parm name="isisxml table"><pft>@EVENT-I2X.PFT</pft></parm>
+				<loop>
+					<display><isisxml>*</isisxml></display>					
+				</loop>
+			</do>
+		</loop>
+	</do>
+
+	<display><pft>'</',v1^a,'>'/</pft></display>
+
+</function>
+
+
+<section>
+
+<!-- 
+<display><pft>'Content-type: text/html'/#</pft></display>
+<trace>On</trace>
+-->
+
+	<display><pft>'Content-type: text/xml'/#</pft></display>
+	<display><pft>'<?xml version="1.0" encoding="ISO-8859-1"?>'/</pft></display>
+	<trace>xOn</trace>
+
+	<field action="cgi" tag="2000">lang</field>
+	<field action="replace" tag="2001"><pft>getenv('PATH_TRANSLATED')</pft></field>
+	<field action="cgi" tag="2001"><pft>"PATH_TRANSLATED"n2001</pft></field>
+
+	<include>direve/path_translated.xis</include>
+	<include>direve/cipar.xis</include>
+<!--	
+	<parm name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/dirModule/pft/cipar.pft'/</pft></parm>
+	<parm name="cipar"><pft>@CIPAR.PFT</pft></parm>
+-->	
+	<display><pft>'<dir-module>'/</pft></display>
+	<!-- <display><pft>'<dir-event>'/</pft></display> -->
+	<display><pft>'<dir-event date="',s(date).8,'">'/</pft></display>
+
+	<call name="list">
+		<pft>
+			'^adate-list',
+			'^cdate'
+			'^dEVENT'
+		</pft>
+	</call>
+
+<!--
+	<call name="list">
+		<pft>
+			'^asubject-list',
+			'^csubject'
+			'^dEVENT'
+		</pft>
+	</call>
+-->
+
+	<call name="next-events">
+		<pft>
+			'^anext-list',
+			'^bEVENT-TYPE,513'
+			'^dEVENT'
+		</pft>
+	</call>
+
+<!--
+	<call name="list">
+		<pft>
+			'^asubject-current-list',
+			'^csubject-current'
+			'^dEVENT'
+		</pft>
+	</call>
+-->
+
+	<display><pft>'</dir-event>'/</pft></display>				
+	<display><pft>'</dir-module>'/</pft></display>
+
+</section>
+
+</IsisScript>

@@ -1,0 +1,985 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<adm language="pt" version="2.0">
+	<message-list>
+		<message name="msgSelect" text="Por favor, selecione um item!"/>
+		<message name="msgFirstLevel" text="J&#225; est&#225; no primeiro n&#237;vel!"/>
+		<message name="msgBreakLevel" text="Quebra de n&#237;vel hier&#225;rquico!"/>
+		<message name="msgFirstItem" text="J&#225; &#233; o primeiro item!"/>
+		<message name="msgLastItem" text="J&#225; &#233; o &#250;ltimo item!"/>
+	</message-list>
+	<page id="menu" title="Administra&#231;&#227;o da BVS" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item href="javascript:preview();">Visualiza</item>
+			<item href="/generate.php?lang=pt">Gera HTML</item>
+			<item align="right" href="javascript:close_and_exit();">Voltar</item>
+		</bar>
+		<menu>
+			<block title="Estrutura">
+				<item page="identification">Identifica&#231;&#227;o</item>
+				<item page="parent">BVS pai</item>
+				<item page="institutionList">Institui&#231;&#337;es</item>
+				<item page="portalList">Conex&#227;o com outros sites</item>
+				<line/>
+				<item page="collectionList">Acesso aos conte&#250;dos</item>
+				<item page="attachList">Anexos</item>
+				<line/>
+				<item page="texts">Textos</item>
+				<item page="other-versions">Vers&#337;es</item>
+			</block>
+			<block title="Conte&#250;do">
+				<item page="about">Informa&#231;&#337;es sobre esta BVS</item>
+				<line/>
+				<doc-list element="collectionList"/>
+				<line/>
+				<doc-list element="attachList"/>
+			</block>
+			<block title="Acesso">
+				<item page="users" xsl="tree-user.xsl">Usu&#225;rios</item>
+			</block>
+		</menu>
+	</page>
+	<page id="menu-standard" title="Administra&#231;&#227;o da BVS" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item href="javascript:preview();">Visualiza</item>
+			<item href="/generate.php?lang=pt">Gera HTML</item>
+			<item align="right" href="javascript:close_and_exit();">Voltar</item>
+		</bar>
+		<menu>
+			<block title="Estrutura">
+				<item page="institutionList">Institui&#231;&#337;es</item>
+				<item page="portalList">Conex&#227;o com outros sites</item>
+			</block>
+			<block title="Conte&#250;do">
+				<item page="about">Informa&#231;&#337;es sobre esta BVS</item>
+				<line/>
+				<doc-list element="collectionList"/>
+				<line/>
+				<doc-list element="attachList"/>
+			</block>
+		</menu>
+	</page>
+	<page id="invalid-entry" title="Administra&#231;&#227;o da BVS" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item align="right" href="javascript:close_and_exit();">Fecha</item>
+		</bar>
+		<error>
+			Identifica&#231;&#227;o inv&#225;lida!<br/>
+			Por favor, tente novamente.<br/>
+		</error>
+	</page>
+	<page id="identification" title="Informa&#231;&#337;es para identifica&#231;&#227;o da BVS" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Identifica&#231;&#227;o</item>
+			<flag element="identification" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_identification');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_identification');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="identification"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+				<separator/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_identification" title="Adiciona identifica&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Identifica&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_identification" title="Modifica identifica&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Identifica&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="parent" title="Conex&#227;o com a BVS pai" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>BVS pai</item>
+			<flag element="parent" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_parent');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_parent');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="parent"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_parent" title="Adiciona item pai" css="adm.css">
+		<bar>
+			<item>BVS pai</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_parent" title="Modifica item pai" css="adm.css">
+		<bar>
+			<item>BVS pai</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="institutionList" title="Lista de institui&#231;&#337;es" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Institui&#231;&#337;es</item>
+			<flag element="institutionList" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_institutionList');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_institutionList');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="institutionList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_institutionList" title="Adiciona institui&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Institui&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_institutionList" title="Modifica instituti&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Institui&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="portalList" title="Conex&#227;o com outros sites (portais)" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Conex&#227;o com outros sites</item>
+			<flag element="portalList" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_portalList');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_portalList');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="portalList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_portalList" title="Adiciona conex&#227;o com outro site" css="adm.css">
+		<bar>
+			<item>Conex&#227;o com outros sites</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_portalList" title="Modifica conex&#227;o com outro site" css="adm.css">
+		<bar>
+			<item>Conex&#227;o com outros sites</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="about" title="Lista de informa&#231;&#337;es sobre esta BVS" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Informa&#231;&#337;es sobre esta BVS</item>
+			<flag element="about" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_about');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_about');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="about"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_about" title="Adiciona item sobre a BVS" css="adm.css">
+		<bar>
+			<item>Informa&#231;&#227;o sobre esta BVS</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_about" title="Modifica item sobre a BVS" css="adm.css">
+		<bar>
+			<item>Informa&#231;&#227;o sobre esta BVS</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">R&#243;tulo</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="collectionList" title="Lista de acesso aos conte&#250;dos" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Acesso aos conte&#250;dos</item>
+			<flag element="collectionList" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_collectionList');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_collectionList');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="collectionList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button img="left-unavailable.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button img="right-unavailable.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_collectionList" title="Adiciona item para acesso a conte&#250;do" css="adm.css">
+		<bar>
+			<item>Cole&#231;&#337;es</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Identifica&#231;&#227;o</item>
+			<item edit="text" name="file">Arquivo XML</item>
+			<item edit="text" name="adm">Link para o m&#243;dulo de administra&#231;&#227;o</item>
+		</change>
+	</page>
+	<page id="change_collectionList" title="Modifica item para acesso a conte&#250;do" css="adm.css">
+		<bar>
+			<item>Cole&#231;&#337;es</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Identifica&#231;&#227;o</item>
+			<item edit="text" name="file">Arquivo XML</item>
+			<item edit="text" name="adm">Link para o m&#243;dulo de administra&#231;&#227;o</item>
+		</change>
+	</page>
+	<page id="collection" title="Lista de fontes de informa&#231;&#227;o" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Fontes de informa&#231;&#227;o</item>
+			<item href="javascript:save('item-collection')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_collection');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_collection');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="collectionList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_collection" title="Adiciona fonte de informa&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Fonte de informa&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="hidden" name="id" value="New"/>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+			<item edit="textarea" name="description">Descri&#231;&#227;o (XHTML)</item>
+			<item edit="group">
+				Meta pesquisa
+				<item edit="text" name="base-search-url">Parte fixa do link da pesquisa</item>
+				<item edit="text" name="search-parameters">Par&#226;metros para pesquisa livre</item>
+				<item edit="text" name="base-browse-url">Parte fixa do link para mostrar o resultado</item>
+			</item>
+		</change>
+	</page>
+	<page id="change_collection" title="Modifica fonte de informa&#231;&#227;o" css="adm.css">
+		<bar>
+			<item>Fonte de informa&#231;&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="hidden" name="id"/>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+			<item edit="textarea" name="description">Descri&#231;&#227;o (XHTML)</item>
+			<item edit="group">
+				Meta pesquisa
+				<item edit="text" name="base-search-url">Parte fixa do link da pesquisa</item>
+				<item edit="text" name="search-parameters">Par&#226;metros para pesquisa livre</item>
+				<item edit="text" name="base-browse-url">Parte fixa do link para mostrar o resultado</item>
+			</item>
+		</change>
+	</page>
+	<page id="topic" title="Lista de temas" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Temas</item>
+			<item href="javascript:save('item-topic')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_topic');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_topic');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="collectionList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_topic" title="Adiciona tema" css="adm.css">
+		<bar>
+			<item>Tema</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="hidden" name="id" value="New"/>
+			<item edit="text" name="name">Nome</item>
+			<item edit="textarea" name="description">Descri&#231;&#227;o (XHTML)</item>
+			<item edit="group">
+				Meta pesquisa
+				<item edit="group-id" file="xml/pt/collection.xml" name="meta-search"/>
+			</item>
+		</change>
+	</page>
+	<page id="change_topic" title="Modifica tema" css="adm.css">
+		<bar>
+			<item>Tema</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="hidden" name="id"/>
+			<item edit="text" name="name">Nome</item>
+			<item edit="textarea" name="description">Descri&#231;&#227;o (XHTML)</item>
+			<item edit="group">
+				Meta pesquisa
+				<item edit="group-id" file="xml/pt/collection.xml" name="meta-search"/>
+			</item>
+		</change>
+	</page>
+	<page id="attachList" title="Lista de anexos" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Anexos</item>
+			<item href="javascript:save('attach')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_attachList');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_attachList');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="attachList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button img="left-unavailable.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button img="right-unavailable.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_attachList" title="Adiciona anexo" css="adm.css">
+		<bar>
+			<item>Anexo</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,type')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="type">Identifica&#231;&#227;o</item>
+			<item edit="text" name="file">Arquivo XML</item>
+			<item edit="text" name="adm">Link para o m&#243;dulo de administra&#231;&#227;o</item>
+		</change>
+	</page>
+	<page id="change_attachList" title="Modifica anexo" css="adm.css">
+		<bar>
+			<item>Anexo</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,type');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="type">Identifica&#231;&#227;o</item>
+			<item edit="text" name="file">Arquivo XML</item>
+			<item edit="text" name="adm">Link para o m&#243;dulo de administra&#231;&#227;o</item>
+		</change>
+	</page>
+	<page id="calls" title="Lista de destaques" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Destaques</item>
+			<flag element="calls" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+			<item href="javascript:save('item')">Grava</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_call');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_call');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="attachList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_call" title="Adiciona destaque" css="adm.css">
+		<bar>
+			<item>Destaque</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_call" title="Modifica destaque" css="adm.css">
+		<bar>
+			<item>Destaque</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="warnings" title="Lista de avisos" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Avisos</item>
+			<item href="javascript:save('warning')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_warning');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_warning');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="attachList"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_warning" title="Adiciona aviso" css="adm.css">
+		<bar>
+			<item>Aviso</item>
+			<flag element="warning" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="textarea" name="warning_text">Mensagem</item>
+		</change>
+	</page>
+	<page id="change_warning" title="Modifica aviso" css="adm.css">
+		<bar>
+			<item>Aviso</item>
+			<flag element="warning" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="textarea" name="warning_text">Mensagem</item>
+		</change>
+	</page>
+	<page id="texts" title="Lista de textos" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Textos</item>
+			<item href="javascript:save('text')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_text');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_text');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="texts"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button img="left-unavailable.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button img="right-unavailable.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_text" title="Adiciona texto" css="adm.css">
+		<bar>
+			<item>Texto</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('text-content,id')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="id">Identifica&#231;&#227;o</item>
+			<item edit="text" name="text-content">Texto</item>
+			<item edit="text" name="img">Imagem</item>
+		</change>
+	</page>
+	<page id="change_text" title="Modifica texto" css="adm.css">
+		<bar>
+			<item>Texto</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('text-content,id');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="id">Identifica&#231;&#227;o</item>
+			<item edit="text" name="text-content">Texto</item>
+			<item edit="text" name="img">Imagem</item>
+		</change>
+	</page>
+	<page id="other-versions" title="Lista de vers&#337;es" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Vers&#337;es</item>
+			<flag element="other-versions" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:save('item')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_other-version');" img="new.gif" alt=" adiciona "/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_other-version');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit element="other-versions"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:left(document.formPage.tree);" img="left.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button href="javascript:right(document.formPage.tree);" img="right.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/>
+				<separator/>
+				<button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/>
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_other-version" title="Adiciona item outra vers&#227;o" css="adm.css">
+		<bar>
+			<item>Vers&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="change_other-version" title="Modifica item outra vers&#227;o" css="adm.css">
+		<bar>
+			<item>Vers&#227;o</item>
+			<flag element="item" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag>
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="text" name="img">Imagem</item>
+			<item edit="text" name="href">Link</item>
+		</change>
+	</page>
+	<page id="users" title="Lista de usu&#225;rios" css="adm.css">
+		<identification title="Administra&#231;&#227;o: "/>
+		<bar>
+			<item>Usu&#225;rios</item>
+			<item href="javascript:save('user')">Grava</item>
+			<item align="right" href="javascript:history.back();">Voltar</item>
+		</bar>
+		<edit>
+			<buttons>
+				<separator/>
+				<separator/>
+				<button href="javascript:newItem('new_user');" img="new.gif" alt=" adiciona "/>
+				<separator/>
+				<button href="javascript:changeItem(document.formPage.tree,'change_user');" img="change.gif" alt=" modifica "/>
+				<separator/>
+				<button href="javascript:del(document.formPage.tree);" img="del.gif" alt=" elimina "/>
+			</buttons>
+			<tree-edit xml="../../bases/direve/admDireve/xml/users.xml" element="users"/>
+			<buttons>
+				<separator/>
+				<separator/>
+				<!--button img="left-unavailable.gif" alt=" retrocede n&#237;vel hier&#225;rquico "/>
+				<button img="right-unavailable.gif" alt=" avan&#231;a n&#237;vel hier&#225;rquico "/-->
+				<separator/>
+				<!--button href="javascript:up(document.formPage.tree);" img="up.gif" alt=" move para cima "/>
+				<button href="javascript:down(document.formPage.tree);" img="down.gif" alt=" move para baixo "/-->
+			</buttons>
+		</edit>
+	</page>
+	<page id="new_user" title="Adiciona usu&#225;rio" css="adm.css">
+		<bar>
+			<item>Usu&#225;rios</item>
+			<!--flag element="user" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag-->
+			<item href="javascript:opener.addItem('name,img')">Adiciona</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="select" name="type">
+				Tipo
+				<option value="doc">Documentalista</option>
+				<option value="adm">Administrador</option>
+				<option value="ed">Editor</option>
+			</item>
+			<item edit="password" name="password">Senha</item>
+		</change>
+	</page>
+	<page id="change_user" title="Modifica usu&#225;rio" css="adm.css">
+		<bar>
+			<item>Usu&#225;rios</item>
+			<!--flag element="user" name="available">
+				<option value="yes">Dispon&#237;vel</option>
+				<option value="no">Indispon&#237;vel</option>
+			</flag-->
+			<item href="javascript:opener.modifyItem('name,img');">Modifica</item>
+			<item align="right" href="javascript:opener.close_and_focus();">Voltar</item>
+		</bar>
+		<change>
+			<item edit="text" name="name">Nome</item>
+			<item edit="select" name="type">
+				Tipo
+				<option value="doc">Documentalista</option>
+				<option value="adm">Administrador</option>
+				<option value="ed">Editor</option>
+			</item>
+			<item edit="password" name="password">Senha</item>
+		</change>
+	</page>
+</adm>

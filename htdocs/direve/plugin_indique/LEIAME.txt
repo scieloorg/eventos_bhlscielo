@@ -1,0 +1,5 @@
+Diretório de Eventos - DIREVE
+Pasta publica, usada para publicação de novos eventos através do site publico.
+Implementado por Domingos Teruel - SCI
+Data: 25/08/2004
+

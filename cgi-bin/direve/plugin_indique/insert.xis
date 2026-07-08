@@ -1,0 +1,127 @@
+<IsisScript name="insert">
+<section>
+<!--
+File Name: insert.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: cria um id, na base index, agregando "+1", este id o inserido na base junto 
+con os dados digitados no form, crea um novo mfn para estes dados(os digitados e o id criado)
+Test Form: insert.html (renomeando o <input type="hidden" name="IsisScript" value="insert.xis">
+-->
+<display><pft>'Content-type: text/html'##</pft></display>
+	<trace>xOn</trace>
+		<display>
+		<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        <html xmlns="http://www.w3.org/1999/xhtml">
+        <head>
+        <title>::. Inclus&atilde;o de novo evento .::</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+        <script>
+					function wClose() 
+					{						
+						self.close()
+					}
+					function wresize()
+					{
+					window.resizeTo(420, 300);
+					document.return_message.close.focus();
+					}
+		</script>
+        <style type="text/css">
+        <!--
+            h3 {
+	               font-family: Verdana, Arial, Helvetica, sans-serif;
+	               font-size: 16px;
+	               font-style: normal;
+	               color: #990000;
+	               text-align: center;
+	               vertical-align: middle;
+                }
+        -->
+        </style>
+        </head>
+        <body onLoad="javascript:wresize();" ">
+	</display>
+	<parm name="cipar">
+		<pft>cat('direve/admDireve/direve.cip')</pft>
+	</parm>
+	<field action="statusdb" tag="1091">direve</field>
+	<file action="create" type="database"><pft>if v1091^s:'m' then else 'direve' fi</pft></file>
+	<do task="update">
+		<parm name="db">direve</parm>
+		<parm name="mfn">New</parm>
+		<parm name="fst"><pft>cat('direve.fst')</pft></parm>
+		<field action="replace" tag="1111"><pft>'insert'</pft></field>
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1103">Isis_Total</field>
+		<field action="cgi" tag="1104">lang</field>
+			<update>
+			<call name="generate_id">now</call>
+			<field action="replace" tag="10"><pft>v2905</pft></field>
+			<field action="cgi" tag="501">name</field>
+			<field action="cgi" tag="507">start-date</field>
+			<field action="replace" tag="507"><pft>v507</pft></field>
+                        <field action="cgi" tag="509">end-date</field>
+                        <field action="replace" tag="509"><pft>v509</pft></field>
+			<field action="cgi" tag="505">url</field>
+			<field action="cgi" tag="710">city</field>
+			<field action="cgi" tag="740">country</field>
+			<field action="cgi" tag="760">email</field>
+			<field action="cgi" tag="555">other-contact</field>
+			<field action="cgi" tag="503">oficial-lang</field>
+			<field action="cgi" tag="513">event-type</field>
+			<field action="cgi" tag="511">target-public</field>
+			<field action="cgi" tag="610">subject-area</field>
+			<field action="cgi" tag="600">descriptors</field>
+			<field action="cgi" tag="900">observations</field>
+			<field action="replace" tag="30"><pft>'2'</pft></field>
+			<field action="delete" tag="2905">1</field>
+			<write>Unlock</write>
+			<field action="export" tag="list">1102</field>
+		</update>
+	</do>
+        <field action="replace" tag="1111">MSG_INSERT</field>
+        <field action="cgi" tag="1104">lang</field>
+        <field action="replace" tag="1104"><pft>v1104[1]</pft></field>
+
+        <include>direve/plugin_indique/messages.xis</include>
+
+<display>
+		</body>
+	 </html>
+ </display>
+</section>
+<function name="generate_id">
+<!--
+File Name: delete.xis(funtion)
+Created Date:24/04/2002
+Updated Date:24/04/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: Gera na base index o id seguinte à sequencia para o upgrade na mase direve.(faz um
+replace no propio unico registro acresrentdo de "+1".
+Test Form: insert.html (renomeando o <input type="hidden" name="IsisScript" value="delete.xis">
+-->
+	<field action="statusdb" tag="1091">index</field>
+	<file action="create" type="database"><pft>if v1091^s:'m' then else 'index' fi</pft></file>
+	<do task="update">
+		<parm name="db">index</parm>
+		<parm name="mfn"><pft>if v1091^s:'m' then '1' else 'New' fi</pft></parm>
+		<parm name="lockid">
+	      <pft>getenv('REMOTE_ADDR'),x1,s(date).8</pft>
+	    </parm>
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1101">Isis_Lock</field>
+		<update>
+			<field action="replace" tag="10"><pft>f(val(v10)+1,1,0)</pft></field>
+			<write>Unlock</write>
+			<field action="export" tag="2905">10</field>
+		</update>
+	</do>
+	<return action="replace" tag="list">2905</return>					
+ </function>
+</IsisScript>

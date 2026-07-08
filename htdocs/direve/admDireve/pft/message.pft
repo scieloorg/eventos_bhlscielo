@@ -1,0 +1,4 @@
+'<center>
+	<h3>'v8010'</h3>
+	<input name="close" type="button" value="'v8002'" onClick="javascript:wClose();"/>
+</center>'

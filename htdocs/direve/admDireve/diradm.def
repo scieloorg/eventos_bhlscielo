@@ -1,0 +1,24 @@
+[PORTAL]
+portal=DIRADM
+
+[DATABASE CDS]
+cipar='DIREVE.*=/var/www/eventos_bhlscielo_org/bases/direve/admDireve/direve.*'/,'SEARCH_EXPRESSION.PFT=/var/www/eventos_bhlscielo_org/htdocs/direve/admDireve/searchExpression.pft'/,'gizmoXML.*=/var/www/eventos_bhlscielo_org/bases/direve/admDireve/gizmoXML.*'/
+database=DIREVE
+rem gizmo=GIZMO317,317
+gizmo=gizmoXML
+
+[STOP]
+rem stop=ref(['STOP']1,v1/,date/,v2/)
+
+[SEARCH]
+search expression format=@SEARCH_EXPRESSION.PFT
+cgi field list=^nexpr^f2000
+
+[BROWSE]
+browse-mode=xml
+sort format=f(999999-mfn,6,0)
+count=10
+pages=10
+prolog=direve/admDireve/prolog.i2x
+browse=direve/admDireve/browse.i2x
+epilog=direve/admDireve/epilog.i2x

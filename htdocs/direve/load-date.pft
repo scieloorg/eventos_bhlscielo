@@ -1,0 +1,8 @@
+/* datos anteriores 2001 contém a data mínima, no formato ISO: AAAAMMDD */
+
+if v507.8 >= v2001.8 then
+
+
+ 	mpu,v507.4,'00',mpl,'^i',v507.4,'^c','DATE=',v507.4,'00$'/
+	mpu,v507.6,mpl,'^i',ref(['MONTH']val(v507*4.2),v1),x1,v507.4,'^c','DATE=',v507.6,'$'/
+fi,

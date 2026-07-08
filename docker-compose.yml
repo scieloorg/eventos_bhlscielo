@@ -1,0 +1,11 @@
+services:
+  eventos:
+    build:
+      context: .
+    image: eventos-bhlscielo-org:php85
+    platform: linux/amd64
+    ports:
+      - "${EVENTOS_PORT:-8080}:80"
+    environment:
+      EVENTOS_SERVER_NAME: "${EVENTOS_SERVER_NAME:-localhost}"
+    restart: unless-stopped

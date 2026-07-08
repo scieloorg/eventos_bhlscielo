@@ -1,0 +1,114 @@
+<!--
+
+publish.xis
+
+By Roberta M Takenaka
+Last update: 28.05.2002
+Description:
+        1) Create a new database whose records comes from the edition database and whose status is validated 
+        2) Return a xml file as output
+
+Parameters:
+        db_edit - edition database
+        db_online_tmp - generated database
+-->
+<IsisScript name="Publish">
+
+<include>direve/admDireve/common.xis</include>
+
+<section name="Publish">
+<!-- 
+	<display><pft>'Content-type: text/xml'/#</pft></display>
+	<display><pft>'<?xml version="1.0" encoding="ISO-8859-1"?>'/</pft></display>
+	<trace>xOn</trace>
+	<display><pft>'Content-type: text/plain'/#</pft></display>
+	<trace>On</trace>
+-->
+	<field action="cgi" tag="9999">debug</field>
+	<display><pft>if v9999='' then 'Content-type: text/xml'/# else 'Content-type: text/plain'/# fi</pft></display>
+	<display><pft>if v9999='' then '<?xml version="1.0" encoding="ISO-8859-1"?>'/ fi</pft></display>
+	<trace><pft>if v9999='' then 'xOn' else 'On' fi</pft></trace>
+
+	<include>direve/admDireve/path_translated.xis</include>
+	<include>direve/admDireve/cipar.xis</include>
+
+<!--
+	<name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/admDireve/pft/cipar.pft'/</pft></parm>
+	<parm name="cipar"><pft>@CIPAR.PFT</pft></parm>
+-->
+	<field action="cgi" tag="2002">db_edit</field>
+	<field action="cgi" tag="2007">db_online_tmp</field>
+
+	<field action="add" tag="2017">STATUS_3</field>
+
+	<display><pft>'<function id="publish" type="result">'</pft></display>
+
+	<field action="statusdb" tag="9000"><pft>v2002</pft></field>
+	<flow action="jump"><pft>if v9000^s:'m' then else 'NO_RECORD' fi</pft></flow>
+	
+	<flow action="jump"><pft>if v2007='' then 'NO_DESTINATION_DB' fi</pft></flow>
+	<field action="statusdb" tag="9000"><pft>v2007</pft></field>
+	<call name="delete-db"><pft>if v9000^s:'m' then v2007 fi</pft></call>
+
+	<file action="create" type="database"><pft>v2007</pft></file>
+	<field action="statusdb" tag="9000"><pft>v2007</pft></field>
+	<flow action="jump"><pft>if v9000^s:'m' then else 'NO_DESTINATION_DB' fi</pft></flow>
+
+	<do task="search">
+		<parm name="db"><pft>v2002</pft></parm>	
+		<parm name="expression"><pft>v2017</pft></parm>
+		<!--
+		<parm name="gizmo">GIZMO_XML</parm>
+		-->
+
+		<parm name="isisxml style">2</parm>
+		<parm name="isisxml table"><pft>
+			cat ('PUBLISH.I2X')	
+		</pft></parm>
+
+		
+				
+		<field action="define" tag="1001">Isis_Current</field>
+		<field action="define" tag="1002">Isis_Total</field>
+
+		<!--display><pft>'<db_online_tmp>'v2007'</db_online_tmp>'</pft></display-->
+		<loop>
+
+		   	<field action="import" tag="list">2007</field>
+
+		      	<do task="update">
+		   		<parm name="db"><pft>v2007</pft></parm>
+		   		<parm name="mfn">GetNew</parm>
+				<parm name="fst"><pft>cat(v2007,'.fst')</pft></parm>
+				<parm name="uctab"><pft>cat('../bases/direve/tab/ansiuc.tab')</pft></parm>
+				<parm name="actab"><pft>cat('../bases/direve/tab/acansUT.tab')</pft></parm>
+		   		<field action="define" tag="1102">Isis_Status</field>
+		        	<field action="delete" tag="list">2007</field>
+				<update>
+		   			<write>Unlock</write>
+				</update>
+		   	</do>
+			<!--proc>s</proc>
+			<display><isisxml>*</isisxml></display-->
+			<!--display><pft>
+				<pft>cat('PUBLISH.PFT')</pft>
+
+			</pft></display-->
+		</loop>
+
+		<display><pft>'<item type="return">SUCCESS</item>'</pft></display>
+	</do>
+	 <file action="close" type="database"><pft>v2002</pft></file>
+	<flow action="jump">END</flow>
+
+	<label>NO_DESTINATION_DB</label>
+		<display><pft>'<item type="return">INVALID_DEST_DB</item>'</pft></display>
+	<flow action="jump">END</flow>
+
+	<label>NO_RECORD</label>
+	
+	<label>END</label>	
+	<display><pft>'</function>'</pft></display>
+</section>
+
+</IsisScript>

@@ -1,0 +1,26 @@
+10 0 v10
+507 0 'DATE='v507
+600 0 (v600/)
+323 0 (v610/)
+2 4 (mpu,v40/)
+3 4 (mpu,v501/)
+4 4 (mpu,v503/)
+503 0 (mpu,if v503:'pt' then, 'Portugues', fi,if v503:'de' then, 'Alemao', fi,if v503:'es' then, 'espanhol', fi, if v503:'en' then, 'Ingles', fi, if v503:'fr' then, 'frances', fi/),(mpu,if v503:'pt' then, 'Portuguese', fi,if v503:'de' then, 'German', fi,if v503:'es' then, 'Spanish', fi, if v503:'en' then, 'english', fi, if v503:'fr' then, 'french', fi/),(mpu,if v503:'pt' then, 'Portugues', fi,if v503:'de' then, 'Aleman', fi,if v503:'es' then, 'espanol', fi, if v503:'en' then, 'Ingles', fi, if v503:'fr' then, 'frances', fi/)
+10 4 (mpu,v511/)
+11 4 (mpu,v515/)
+15 4 (mpu,v700/)
+19 4 (mpu,v710/)
+20 4 (mpu,v730/)
+21 4 (mpu,v760/)
+22 4 (mpu,v600/)
+23 4 (mpu,v610/)
+24 4 (mpu,v620/)
+25 4 (mpu,v630/)
+26 4 (mpu,v640/)
+27 4 (mpu,v800/)
+28 4 (mpu,v810/)
+29 4 (mpu,v830/)
+900 4 (mpu,v900/)
+30 0 |ID_|v10
+31 0 |STATUS_|v30
+513 0 (mpu,if v513:'TE0001' then, 'Simposio', fi,if v513:'TE0002' then, 'Congresso', fi,if v513:'TE0003' then, 'Seminario', fi,if v513:'TE0004' then, 'Forum', fi,if v513:'TE0005' then, 'Reuniao', fi,if v513:'TE0006' then, 'Conferencia', fi,if v513:'TE0007' then, 'Encontro', fi,if v513:'TE0008' then, 'Palestra', fi,if v513:'TE0009' then, 'Feiras e Exposicoes', fi,if v513:'TE0010' then, 'Premios e concursos', fi,if v513:'TE0011' then, 'Convencao', fi,if v513:'TE0012' then, 'Jornada', fi,if v513:'TE0013' then, 'Mesa Redonda', fi,if v513:'TE0014' then, 'Coloquio', fi,if v513:'TE0015' then, 'Painel', fi,if v513:'TE0016' then, 'Workshop', fi,if v513:'TE0017' then, 'Cursos', fi,if v513:'TE0018' then, 'Eventos Gerais', fi,if v513:'TE0019' then, 'Debate', fi,if v513:'TE0020' then, 'Evento cinematografico', fi,if v513:'TE0021' then, 'Espetaculos', fi,if v513:'TE0022' then, 'Exposicoes', fi,if v513:'TE0023' then, 'Oficinas culturais', fi,if v513:'TE0024' then, 'Lancamentos', fi/)

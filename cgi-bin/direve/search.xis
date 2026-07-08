@@ -1,0 +1,186 @@
+<IsisScript name="search event directory">
+
+<section>
+<!-- 
+<display><pft>'Content-type: text/html'##</pft></display>
+
+-->
+<trace>xOn</trace>
+	<display><pft>'Content-type: text/xml'##</pft></display>
+	<!-- Para evitar problemas no metaIAH
+	<display><pft>'<?xml version="1.0" encoding="ISO-8859-1"?>'/</pft></display>
+	-->
+	<display><pft>'<?xml version="1.0" encoding="ISO-8859-1"?>'/</pft></display>
+	<trace>xOn</trace>
+	
+	
+	<field action="cgi" tag="2000">lang</field>
+	<field action="replace" tag="2001"><pft>getenv('PATH_TRANSLATED')</pft></field>
+	<field action="cgi" tag="2001"><pft>"PATH_TRANSLATED"n2001</pft></field>
+
+	<include>direve/path_translated.xis</include>
+	<include>direve/cipar.xis</include>
+<!--	
+	<parm name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/dirModule/pft/cipar.pft'/</pft></parm>
+	<parm name="cipar"><pft>@CIPAR.PFT</pft></parm>
+-->
+	<field action="cgi" tag="3001">button1</field>
+	<field action="cgi" tag="3001">button1.x</field>
+	<field action="cgi" tag="3001">button1_x</field>
+
+	<display><pft>'Content-type: text/html'/#</pft></display>
+	<trace>xOn</trace>
+	<field action="cgi" tag="2002">words</field>
+	<field action="cgi" tag="2003">connector</field>
+	<field action="replace" tag="2004" split="occ"><pft>replace(v2002,' ',s(#))</pft></field>
+	<field action="replace" tag="2004"><pft>(if p(v2004) and iocc > 1 then x1,v2003[1],x1 fi,v2004)</pft></field>
+
+	<field action="cgi" tag="3002">button2</field>
+	<field action="cgi" tag="3002">button2.x</field>
+	<field action="cgi" tag="3002">button2_x</field>
+
+	<field action="cgi" tag="2011">select1</field>
+	<field action="cgi" tag="2012">select2</field>
+	<field action="cgi" tag="2013">select3</field>
+
+	<field action="cgi" tag="1003">count</field>
+
+	<field action="replace" tag="2014">
+		<pft>
+			v2011^*,
+			if p(v2011) and size(v2012,v2013) > 0 then ' AND ' fi,
+			v2012^*,
+			if size(v2011,v2012) > 0 and p(v2013) then ' AND ' fi,
+			v2013^*,
+		</pft>
+	</field>
+
+	<field action="cgi" tag="2021">key</field>
+	<field action="replace" tag="2022"><pft>v2021^*</pft></field>
+
+	<field action="cgi" tag="2031">card</field>
+        <field action="replace" tag="2031"><pft>if v2031<>'' then 'ID_'v2031 fi</pft></field>
+
+	<field action="replace" tag="3001">
+		<pft>
+			if a(v3001) and a(v3002) and a(v2022) and a(v2031) then 'ENTER' fi
+		</pft>
+	</field>
+	<field action="replace" tag="2005">
+		<pft>
+			/*
+			if p(v3001) then v2004 fi
+			if p(v3002) then v2014 fi		
+			v2022,v2031
+			*/
+			if p(v3001) then
+				|(|v2004|)|,
+				if p(v2004) and p(v2014) then ' and ' fi
+				|(|v2014|)|,
+			fi
+			v2022,v2031
+		</pft>
+	</field>
+	
+	<display><pft>'<dir-module>'/</pft></display>
+	<display><pft>'<dir-event>'/</pft></display>
+
+	<do task="search">
+		<parm name="db">EVENT</parm>
+		<parm name="gizmo">
+			<pft>
+				'GIZMO_XML'/
+				'GIZMO_CRLF'/
+
+				'EVENT-TYPE,513'/
+			</pft>
+		</parm>
+		<parm name="expression"><pft>v2005,"$"n2005</pft></parm>
+		<parm name="uctab"><pft>cat('../../bases/direve/tab/ansiuc.tab')</pft></parm>
+        <parm name="actab"><pft>cat('../../bases/direve/tab/acansUT.tab')</pft></parm>
+		<display><pft>'<!-- expression=',v2005,' -->'</pft></display>
+
+		<field action="define" tag="1001">Isis_Current</field>
+  		<field action="define" tag="1002">Isis_Total</field>
+
+		<field action="replace" tag="2101"><pft>s(date).8</pft></field>
+		
+		<loop>
+			<field action="import" tag="list">2021,2101</field>
+<!--
+			<flow action="skip"><pft>if p(v2021) and v507 < v2101 then 'Next' fi</pft></flow>
+-->
+<!--
+			<list action="load" type="sort"><pft>'^d',v507,'^m',mfn</pft></list>
+-->
+			<list action="load" type="sort">
+				<pft>
+					'^d',
+						if val(v507.6) < val(v2101.6) then
+							f(50000000+val(v507),1,0),
+						else
+							v507
+						fi
+					'^m',mfn
+				</pft>
+			</list>
+		</loop>
+
+	</do>
+
+	<do task="list">
+		<field action="define" tag="1">Isis_Item</field>
+		<field action="define" tag="1002">Isis_Itens</field>
+		<parm name="count"><pft>v1003</pft></parm>
+		<loop>
+			<do task="mfnrange">
+				<parm name="db">EVENT</parm>
+				<parm name="from"><pft>v1^m</pft></parm>
+				<parm name="count">1</parm>
+
+				<parm name="isisxml style">2</parm>
+				<parm name="isisxml table">
+					<pft>
+						@EVENT-I2X.PFT,
+						if a(v2031) then '1001 isisCurrent'/ fi
+					</pft>
+				</parm>
+
+				<loop>
+					<display><isisxml>*</isisxml></display>
+				</loop>
+			</do>
+		</loop>
+	</do>
+
+	<display>
+		<pft>
+			'<control>'/
+				'<expression>'/,
+					if p(v3001) then
+						|<words>|v2002|</words>|/
+						|<connector>|v2003|</connector>|/
+						|<v2004>|v2004|</v2004>|/
+					fi
+					/* if p(v3002) then */
+					if p(v2014) then
+						|<select1>|v2011^n|</select1>|/
+						|<select2>|v2012^n|</select2>|/
+						|<select3>|v2013^n|</select3>|/
+						|<v2014>|v2014|</v2014>|/
+					fi
+					|<key>|v2021^n|</key>|/
+					|<v2022>|v2022|</v2022>|/
+					|<card>|v2031|</card>|/
+					'<parm>',v2005,'</parm>'/
+				'</expression>'/
+				'<total>',v1002,'</total>'/
+			'</control>'/
+		</pft>
+	</display>
+
+	<display><pft>'</dir-event>'/</pft></display>
+	<display><pft>'</dir-module>'/</pft></display>	
+
+</section>
+</IsisScript>

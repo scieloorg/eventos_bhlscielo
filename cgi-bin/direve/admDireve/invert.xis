@@ -1,0 +1,58 @@
+<!--
+
+invert.xis
+
+By Roberta M Takenaka
+Last update: 28.05.2002
+Description:
+        1) Generate the inverted file of a database
+        2) Return a xml file as output
+
+Parameters:
+        db - database fullpath or its alias
+
+-->
+
+<IsisScript name="invert">
+
+
+<section name="invert">
+
+	<field action="cgi" tag="9999">debug</field>
+	<display><pft>if v9999='' then 'Content-type: text/xml'/# else 'Content-type: text/plain'/# fi</pft></display>
+	<display><pft>if v9999='' then '<?xml version="1.0" encoding="ISO-8859-1"?>'/ fi</pft></display>
+	<trace><pft>if v9999='' then 'xOn' else 'On' fi</pft></trace>
+
+	<include>direve/admDireve/path_translated.xis</include>
+	<include>direve/admDireve/cipar.xis</include>
+
+<!--
+	<parm name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/admDireve/pft/cipar.pft'/</pft></parm>
+	<parm name="cipar"><pft>@CIPAR.PFT</pft></parm>
+-->
+	<display><pft>'<result function="invert">'/</pft></display>				
+
+	<field action="cgi" tag="2002">db</field>
+
+	<do task="fullinvertion">
+		<parm name="db"><pft>v2002</pft></parm>
+		<parm name="fst"><pft>cat(v2002,'.fst')</pft></parm>
+		<parm name="uctab"><pft>cat('../bases/direve/tab/ansiuc.tab')</pft></parm>
+		<parm name="actab"><pft>cat('../bases/direve/tab/acansUT.tab')</pft></parm>
+		<parm name="stw"><pft>cat(v2002,'.stw')</pft></parm>
+		<field action="define" tag="1102">Isis_Status</field>
+		<loop>
+		</loop>
+		<display><pft>
+			'<done/>'/,
+			'<message>'/,
+			'	<item type="return">',v1102,'</item>'/,
+			'</message>'/,
+		</pft></display>
+	</do>
+
+	<display><pft>'</result>'/</pft></display>				
+
+</section>
+
+</IsisScript>

@@ -1,0 +1,67 @@
+<IsisScript name="insert">
+<section>
+<!--
+File Name: edit.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: Mostra um xml con os dados do registro especificado por uma busca 
+de id, especificando neste xml conteudo e numero da tag
+Test Form: insert.html (renomeando o <input type="hidden" name="IsisScript" value="show.xis">
+-->
+        <field action="cgi" tag="6670">login</field>
+		<field action="cgi" tag="9999">debug</field>
+       <display><pft>if v9999='' then 'Content-type: text/xml'/# else 'Content-type: text/plain'/# fi</pft></display>
+       <display><pft>if v9999='' then '<?xml version="1.0" encoding="ISO-8859-1"?>'/ fi</pft></display>
+        <trace><pft>if v9999='' then 'xOn' else 'On' fi</pft></trace>
+
+        <include>direve/admDireve/path_translated.xis</include>
+		<include>direve/admDireve/cipar.xis</include>
+<!--
+        <parm name="cipar"><pft>'CIPAR.PFT=',v2001,'direve/admDireve/pft/cipar.pft'/</pft></parm>
+        <parm name="cipar"><pft>@CIPAR.PFT,cat('direve/admDireve/direve.cip')</pft></parm>
+-->
+	<do task="search">
+		<field action="cgi" tag="110">busca</field>
+		<parm name="db">direve</parm>
+		<parm name="expression"><pft>'ID_',v110</pft></parm>
+		<parm name="gizmo">gizmoXML</parm>
+		<parm name="isisxml table">
+			<pft>
+                    		'style=edit'/,
+				,cat('MANDATORY.I2X'),
+				,cat('OPTIONAL.I2X'),
+                   	</pft>
+          	</parm>
+
+		<loop>
+			<field action="replace" tag="222"><pft>mfn</pft></field>
+			<field action="export" tag="333">222</field>
+
+			<display><isisxml>*</isisxml></display>
+		</loop>
+	</do>   
+	<file action="close" type="database">direve</file>
+											
+	<do task="update">
+		<field action="import" tag="222">333</field>
+		<parm name="db">direve</parm>
+		<parm name="mfn"><pft>v333</pft></parm>
+		<parm name="lockid">
+		<pft>v6670</pft>
+			<!--pft>getenv('REMOTE_ADDR'),x1,s(date).8</pft-->			
+		</parm>
+		<parm name="expire">20000</parm>								
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1101">Isis_Lock</field>
+								
+								
+        	<update>
+	      	<write>Lock</write>
+		</update>
+	</do>
+
+</section>
+</IsisScript>

@@ -1,0 +1,119 @@
+<IsisScript name="upgrade">
+<section>
+<!--
+File Name: update.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: insere valos digitados no form, deletenado os antigos valores do registro
+especificado por uma busca de id. o retorno e un Isis-status "0" para a opera�ao com
+sucesso
+Test Form: insert.html (renomeando o <input type="hidden" name="IsisScript" value="update.xis">
+-->
+	<display><pft>'Content-type: text/html'##</pft></display>
+        <trace>xOn</trace>
+		
+    <include>direve/admDireve/path_translated.xis</include>
+	<include>direve/admDireve/cipar.xis</include>
+	
+<!--
+	<parm name="cipar">
+		<pft>cat('direve/admDireve/direve.cip')</pft>
+	</parm>	
+-->		
+	<field action="cgi" tag="6666">xml_back</field>
+	<field action="cgi" tag="6667">xsl_back</field>
+	<field action="cgi" tag="6668">script_back</field>
+	<field action="cgi" tag="1104">lang</field>
+	<field action="cgi" tag="6669">user_type</field>
+	<field action="cgi" tag="6670">login</field>
+        <display>
+	   			<pft>
+		            '<html>
+		                   <head>
+		                        <title>update.xis</title>
+	                       			 <script>
+    	                                    function wClose()
+        	                                {
+            	                                    window.opener.location="',v6668,'?xsl=',v6667,'&xml=',v6666,'&lang=',v1104,'&user_type=',v6669,'&login=',v6670'";
+													window.opener.focus();
+													window.close();
+                        	                }
+                            	            function wresize()
+                                	        {
+                                    	    document.return_message.close.focus();
+                                        	}
+                                	</script>
+							<link rel="stylesheet" href="/direve/admDireve/css/diradm.css" type="text/css"/>		
+                  			</head>
+                 <body onLoad="javascript:wresize();" onUnload="javascript:wClose();">'
+			   </pft>
+       </display>
+	
+	<do task="search">
+	    <parm name="db">direve</parm>
+		<field action="cgi" tag="10">id</field>
+	    <parm name="expression"><pft>'ID_',v10</pft></parm>
+	    <loop>
+			<field action="replace" tag="222"><pft>mfn</pft></field>
+			<field action="export" tag="list">222</field>
+		</loop>		
+	</do>	
+
+	<flow action="jump"><pft>if v222 = '' then v1104'_mfn_null' fi</pft></flow>
+
+	<label>update</label>	
+	<do task="update">
+		<parm name="db">direve</parm>
+		<parm name="mfn"><pft>v222</pft></parm>
+		<parm name="fst"><pft>cat('direve.fst')</pft></parm>
+		<parm name="uctab"><pft>cat('../bases/direve/tab/ansiuc.tab')</pft></parm>
+		<parm name="actab"><pft>cat('../bases/direve/tab/acansUT.tab')</pft></parm>
+		<parm name="lockid">
+		<pft>v6670</pft>
+		<!--pft>getenv('REMOTE_ADDR'),x1,s(date).8</pft-->
+		</parm>
+		<field action="replace" tag="1111"><pft>'update'</pft></field>
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1101">Isis_Lock</field>
+
+		<update>
+			<field action="delete" tag="list">ALL</field>
+			<field action="cgi" tag="10">id</field>
+			<field action="cgi" tag="30">status</field>
+			<field action="cgi" tag="501">name</field>
+			<field action="cgi" tag="507">start-date</field>
+			<field action="replace" tag="507"><pft>v507</pft></field>
+			<field action="cgi" tag="509">end-date</field>
+			<field action="replace" tag="509"><pft>v509</pft></field>
+			<field action="cgi" tag="505">url</field>
+			<field action="cgi" tag="710">city</field>
+			<field action="cgi" tag="740">country</field>
+			<field action="cgi" tag="760">email</field>
+			<field action="cgi" tag="555">other-contact</field>
+			<field action="replace" tag="555" split="occ"><pft>(v555/)</pft></field>
+			<field action="cgi" tag="503">oficial-lang</field>
+			<field action="cgi" tag="513">event-type</field>
+			<field action="cgi" tag="511">target</field>
+			<field action="replace" tag="511" split="occ"><pft>(v511/)</pft></field>
+			<field action="cgi" tag="610">subject-area</field>
+			<field action="replace" tag="610" split="occ"><pft>(v610/)</pft></field>
+			<field action="cgi" tag="600">descriptors</field>
+			<field action="replace" tag="600" split="occ"><pft>(v600/)</pft></field>
+			<field action="cgi" tag="900">observations</field>
+			<field action="replace" tag="900" split="occ"><pft>(v900/)</pft></field>
+			<write>Unlock</write>
+		<field action="export" tag="list">1102</field>
+		</update>
+</do>
+	<field action="replace" tag="1111">MSG_UPDATE</field>
+	<include>direve/admDireve/messages.xis</include>
+	<label>final</label>
+	<display>
+		</body>
+	 </html>
+ </display>
+</section>
+</IsisScript>

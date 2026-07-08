@@ -1,0 +1,19 @@
+record=browse
+1001 isis-current
+1002 isis-total
+1091 isis-status
+10 id
+501 name
+30 status
+507 start-date
+509 end-date
+505 url
+710 city
+740 country
+760 email
+503 oficial-lang
+513 event-type
+511 target-people
+610 subject-area
+600 descriptors
+900 observations 

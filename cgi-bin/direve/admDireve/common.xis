@@ -1,0 +1,18 @@
+<function name="delete-db" action="replace"  tag="4001">
+	<file action="close" type="database"><pft>v4001</pft></file>
+	<call name="delete-file"><pft>v4001|.mst|</pft></call>
+	<call name="delete-file"><pft>v4001|.xrf|</pft></call>
+	<call name="delete-file"><pft>v4001|.ifp|</pft></call>
+	<call name="delete-file"><pft>v4001|.cnt|</pft></call>
+	<call name="delete-file"><pft>v4001|.n01|</pft></call>
+	<call name="delete-file"><pft>v4001|.n02|</pft></call>
+	<call name="delete-file"><pft>v4001|.l01|</pft></call>
+	<call name="delete-file"><pft>v4001|.l02|</pft></call>
+</function>
+
+<function name="delete-file" action="replace"  tag="4001">
+	<field action="statusfile" tag="7000"><pft>v4001</pft></field>	
+	<file action="delete" type="file"><pft>if v7000^s : 'e' then v4001 fi</pft></file>
+</function>
+
+

@@ -1,0 +1,31 @@
+<field action="replace" tag="2001"><pft>getenv('PATH_TRANSLATED')</pft></field>
+<field action="cgi" tag="2001"><pft>"PATH_TRANSLATED"n2001</pft></field>
+<field action="cgi" tag="2001"><pft>"PATH_TRANSLATED2"n2001</pft></field>
+<field action="replace" tag="2001">
+    <pft>
+                replace(v2001,'direve.php','')
+    </pft>
+</field>
+
+<field action="replace" tag="2001">
+    <pft>
+                replace(v2001,'index.php','')
+    </pft>
+</field>
+
+<field action="replace" tag="2001">
+    <pft>
+                replace(v2001,'index.htm','')
+    </pft>
+</field>
+<field action="replace" tag="2001">
+    <pft>
+        if right(v2001,1) <> '/' and right(v2001,1) <> '\' then,
+            if v2001 : '/' then,
+                v2001,'/',
+            else,
+                v2001,'\',
+            fi,
+        fi
+    </pft>
+</field>

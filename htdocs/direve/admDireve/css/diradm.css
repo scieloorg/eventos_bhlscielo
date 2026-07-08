@@ -1,0 +1,159 @@
+BODY {
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	color: black;
+}
+
+A {
+	color: black;
+	text-decoration: none;
+	font-size: 11px;
+}
+
+A:hover {
+	text-decoration: underline;
+}
+
+INPUT {
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px;
+	border: #777777 solid 1px;
+	background-color: #EEEEEE;
+}
+
+HR {
+	height: 1px;
+	color: black;
+}
+
+.background {
+	background-color: #EEEEEE;
+}
+
+.siteTitle {
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 18px; 
+	font-weight: bold;
+	text-align: center;
+}
+
+.buttom {
+	font-size: 12px;
+}
+
+.user { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	text-align: left;
+}
+
+.status_valid { 
+	color: green;
+}
+
+.status_invalid { 
+	color: red;
+}
+
+.status_unavailable_mark { 
+	color: green;
+}
+
+.status_unavailable { 
+	color: red;
+}
+
+.status_locked{ 
+	color: red;
+	font-weight: bold;
+}
+
+.functionBar {
+	background-color: #F5F5F5;
+	border-color: #CCCCCC;
+}
+
+.info { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: center;
+}
+
+.help { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	color: red;
+	text-align: center;
+	font-weight: bold;
+}
+
+.error { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 14px; 
+	color: red;
+	text-align: center;
+	font-weight: bold;
+}
+
+.success { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 14px; 
+	color: green;
+	text-align: center;
+	font-weight: bold;
+}
+
+.tab_header { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+	font-weight: bold;
+	text-align: left;
+	vertical-align: top;
+}
+
+.header { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 16px; 
+	font-weight: bold;
+	text-align: center;
+}
+
+.validated_event { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10px; 
+	font-style: italic;
+}
+
+.title { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 14px; 
+	font-weight: bold;
+}
+
+.menu-option { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+}
+
+.menu-option { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+}
+
+.label { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	font-weight: bold;
+	text-align: right;
+}
+
+.value { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	text-align: left;
+}
+
+.record { 
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 11px; 
+}

@@ -1,0 +1,356 @@
+<IsisScript name="iyp">
+
+<include>direve/admDireve/iyp/error.xis</include>
+<include>direve/admDireve/iyp/define.xis</include>
+<include>direve/admDireve/iyp/expression.xis</include>
+<include>direve/admDireve/iyp/stop.xis</include>
+<!--include>direve/path_translated.xis</include-->
+
+<function name="navigationFields" action="replace" tag="1">
+
+	<field action="import" tag="list"><pft>v1^i</pft></field>
+
+	<!-- Calcula o número de páginas (última página): integer( ( (Total_de_registros - 1) / count) + 1) -->
+	<field action="replace" tag="2"><pft>f(((val(v1002)-1)/val(v1612))+1,1,1)</pft></field>
+	<field action="replace" tag="2"><pft>left(v2,size(v2)-2)</pft></field>
+
+	<!-- Gera n occorrencias correspondentes a número de páginas a serem mostradas -->
+	<field action="replace" tag="3"><pft><pft>'x',v1632</pft></pft></field>
+	<field action="replace" tag="3" split="occ"><pft>replace(v3,' ',s('*',#))</pft></field>
+
+	<!-- Calcula primeira página do grupo atual (menos um): ( integer ( (página_corrente - 1) / páginas_por_grupo ) ) * páginas_por_grupo -->
+	<field action="replace" tag="4"><pft>f((val(v1613)-1)/val(v1632),1,1)</pft></field>
+	<field action="replace" tag="4"><pft>left(v4,size(v4)-2)</pft></field>
+	<field action="replace" tag="4"><pft>f(val(v4) * val(v1632),1,0)</pft></field>		
+
+	<!-- Gera números das páginas a serem mostradas -->
+	<field action="replace" tag="3" split="occ">
+		<pft>
+			(
+				if p(v3) then
+					f(val(v4[1])+iocc,1,0),if val(v4[1])+iocc = val(v2[1]) then break fi,
+				fi
+			/)
+		</pft>
+	</field>
+
+	<!-- Monta os dados dos botões backward: página, visibilidade e rótulo -->
+	<field action="replace" tag="1651" split="occ">
+		<pft>
+			'^p',f(val(v1613)-1,1,0),'^s',if val(v1613) > 1 then 'V' else 'H' fi/
+			'^p',f(val(v3[1])-val(v1632),1,0),'^s',if val(v1613) > val(v1632) then 'V' else 'H' fi/
+			'^p1^s',if val(v1613) > 1 then 'V' else 'H' fi/
+		</pft>
+	</field>
+
+	<!-- Monta os dados dos botões de acesso direto à páginas numeradas: página, visibilidade -->
+	<field action="replace" tag="1652" split="occ">
+		<pft>
+			(|^p|v3,'^s',if val(v3) = val(v1613[1]) then 'C' else 'V' fi/)
+		</pft>
+	</field>
+
+	<!-- Monta os dados dos botões forward: página, visibilidade e rótulo -->
+	<field action="replace" tag="1653" split="occ">
+		<pft>
+			'^p',f(val(v1613)+1,1,0),'^s',if val(v1613) < val(v2) then 'V' else 'H' fi/
+			'^p',f(val(v3[last])+1,1,0),'^s',if val(v3[last]) < val(v2) then 'V' else 'H' fi/
+			'^p',v2,'^s',if val(v1613) < val(v2) then 'V' else 'H' fi/
+		</pft>
+	</field>
+
+	<!-- Retorna as 3 listas de botões de navegação -->
+	<field action="export" tag="list"><pft>v1^r</pft></field>
+
+</function>
+
+
+<section name="iyp">
+
+	<display><pft>'Content-type:text/html'##</pft></display>
+	<trace>xOn</trace>
+
+	<!-- versão do iyp -->
+	<field action="replace" tag="1660">0.4</field>
+
+	<!-- form action corrente -->
+	<field action="replace" tag="1600"><pft>getenv('SCRIPT_NAME'),getenv('PATH_INFO')</pft></field>
+	<!-- IsisScript corrente -->
+	<field action="cgi" tag="1601">IsisScript</field>
+
+	<!-- Pega o conteúdo do arquivo de definições do iyp -->
+	<call name="getDefine">^ciyp_def^d1602^r1661</call>
+
+	<!-- Tabela de campos do define -->
+	<field action="replace" tag="1664" split="occ">
+		<pft>
+			'^t1603^dlang'/
+			'^t1604^dcipar'/
+			'^t1605^dstop'/
+			
+			'^t1611^ddatabase'/
+			'^t1612^dcount'/
+			'^t1613^dpage'/
+			'^t1614^dgizmo'/
+			
+			'^t1620^dportal'/
+			'^t1621^dsearch expression format'/
+			'^t1622^dcgi field list'/
+			'^t1623^dindexlist'/
+			
+			'^t1631^dsort format'/
+			'^t1632^dpages'/
+			
+			'^t1640^dbrowse-mode'/
+			'^t1641^dprolog'/
+			'^t1642^dbrowse'/
+			'^t1643^depilog'/
+			'^t1644^dhighlight parameter file'/
+		</pft>
+	</field>
+
+	<!-- Separa cada um dos parâmteros de definições e devolve nos respectivos campos -->
+	<call name="readDefine">^f1661^a1664</call>
+
+	<!-- header XML -->
+	<display>
+		<pft>
+			if v1640 : 'xml' then
+				if v1640 : 'no-header' then
+				else
+					'<?xml version="1.0" encoding="ISO-8859-1"?>'/
+				fi
+			else
+				'<!-- IYP ',v1660,' -->'/
+			fi
+		</pft>
+	</display>
+
+	<!-- Se não foi passado o número da página, inicializa com 1 -->
+	<field action="replace" tag="1613"><pft>"1"n1613</pft></field>
+	<!-- Monta o caminho para a aplicação que chamou o iyp (incluindo idioma) -->
+	<!--field action="replace" tag="1663"><pft>'/home/aplicacoes/direve/htdocs/',v1603</pft></field-->
+	<field action="replace" tag="1663"><pft>getenv('DOCUMENT_ROOT')</pft></field>
+	<!--field action="replace" tag="1663"><pft>getenv('PATH_TRANSLATED')</pft></field>
+	<field action="replace" tag="1663">
+	    <pft>
+	                replace(v1663,'direve.php','')
+	    </pft>
+	</field>
+	
+	<field action="replace" tag="1663">
+	    <pft>
+	                replace(v1663,'index.php','')
+	    </pft>
+	</field>
+	
+	<field action="replace" tag="1663">
+	    <pft>
+	                replace(v1663,'index.htm','')
+	    </pft>
+	</field>
+	<field action="replace" tag="1663">
+	    <pft>
+	        if right(v1663,1) <> '/' and right(v1663,1) <> '\' then,
+	            if v1663 : '/' then,
+	                v1663,'/',
+	            else,
+	                v1663,'\',
+	            fi,
+	        fi
+	    </pft>
+	</field-->
+
+	<!-- cipar incluindo arquivos da aplicação que chamou o iyp -->
+	<parm name="cipar"><pft><pft>v1604</pft></pft></parm>
+
+	<!-- Verifica se está disponível -->
+	<call name="stop"><pft>if p(v1605) then '^i1605^r1606' fi</pft></call>
+
+	<!-- Monta a expressão de busca -->
+	<call name="getExpression">^e1621^c1622^r1662</call>
+
+	<do task="search">
+
+		<flow action="skip"><pft>if p(v1605) then if v1606[1] = 'Off' then 'Quit' fi fi</pft></flow>
+
+		<parm name="db"><pft>v1611</pft></parm>
+		<parm name="gizmo"><pft>(v1614/)</pft></parm>
+		<parm name="indexlist"><pft><pft>v1623</pft></pft></parm>
+		<parm name="expression"><pft>v1662</pft></parm>
+
+		<!-- Se é com ordenação não pode ter from e count -->
+		<flow action="jump"><pft>"SORT"d1631</pft></flow>
+		<parm name="from"><pft>f(((val(v1613)-1)*val(v1612))+1,1,0)</pft></parm>
+		<parm name="count"><pft>v1612</pft></parm>
+		<label>SORT</label>
+		
+		<field action="define" tag="1002">Isis_Total</field>
+		<field action="define" tag="1091">Isis_Status</field>
+		<field action="define" tag="1092">Isis_ErrorInfo</field>
+		<field action="define" tag="1022">Isis_Keys</field>
+
+		<loop>
+
+			<!-- Formato de ordenação, se não tem vai armazenar somente o MFN com 8 posições -->
+			<field action="import" tag="1631">1631</field>
+			<list action="load" type="sort"><pft><pft>v1631,`,mfn(8)`</pft></pft></list>
+			<field action="export" tag="1022">1022</field>
+
+		</loop>
+
+		<field action="export" tag="list">1002,1022,1091/1092</field>
+
+	</do>
+
+	<!-- Pega os campos do cgi field list -->
+	<cgitable><pft>(v1622^f| |,v1622^n/)</pft></cgitable>
+
+	<!-- Campos para serem importados -->
+	<field action="replace" tag="1667">
+		<pft>
+			'1002,1022,1031/1032,1600/1604',(|,|v1664^t),',1651/1653,1662/1663,1668',(|,|v1622^f)
+		</pft>
+	</field>
+
+	<!-- Calcular os valores para montar os campos de navegação -->
+	<call name="navigationFields">
+		<pft>
+			if val(v1002) > 0 then '^i1002,1612/1613,1632/1634^r1651/1653' fi
+		</pft>
+	</call>
+
+	<do task="list">
+
+		<!-- Se é com ordenação precisa de from e count -->
+		<flow action="jump"><pft>"UNSORTED"n1631</pft></flow>
+		<parm name="from"><pft>f(((val(v1613)-1)*val(v1612))+1,1,0)</pft></parm>
+		<parm name="count"><pft>v1612</pft></parm>
+		<label>UNSORTED</label>
+		
+		<field action="define" tag="1001">Isis_Current</field>
+		<field action="define" tag="1635">Isis_Item</field>
+
+		<!-- Calcula o valor do HIT inicial e final -->
+		<field action="replace" tag="1031"><pft>f(((val(v1613)-1)*val(v1612))+1,1,0)</pft></field>
+		<field action="replace" tag="1032"><pft>f(rmin(f(val(v1031)+val(v1612)-1,1,0),x1,v1002),1,0)</pft></field>
+
+		<!-- Arruma valores dependentes de busca positiva -->
+		<proc><pft>if val(v1002) = 0 then 'd1031d1032d1613' fi</pft></proc>
+
+		<!-- Monta o prólogo do HTML -->
+		<display><htmlpft><pft>if v1640 : 'xml' then else cat(v1663,'/',v1641) fi</pft></htmlpft></display>
+
+		<flow action="jump"><pft>if v1640 : 'xml' then else 'SKIP_XML_PROLOG' fi</pft></flow>
+		<parm name="isisxml style">5</parm>
+		<parm name="isisxml table"><pft>cat(v1663,'/',v1641)</pft></parm>
+		<display><pft>'<iyp version="',v1660,'">'/</pft></display>
+		<display><isisxml>*</isisxml></display>
+		<label>SKIP_XML_PROLOG</label>
+
+		<!-- Carrega comandos para highlight, a primeira ocorrencia serve somente para facilitar o loop do HIGHLIGHT COMMAND -->
+		<field action="replace" tag="1668" split="occ"><pft>'0'/,cat(v1644)</pft></field>
+
+		<loop>
+
+			<!-- Importa lista de campos -->
+			<field action="import" tag="1667">1667</field>
+			<field action="import" tag="list"><pft>v1667</pft></field>
+
+			<!-- Se não tem ordenação, corrige o 1001 -->
+			<field action="replace" tag="1001"><pft>if a(v1631) then f(rsum(v1001,'+',v1031,'-1'),1,0) fi</pft></field>
+
+			<do task="mfnrange">
+
+				<parm name="db"><pft>v1611</pft></parm>
+				<parm name="from"><pft>right(v1635,8)</pft></parm>
+				<parm name="count">1</parm>
+
+				<field action="define" tag="1091">Isis_Status</field>
+
+				<parm name="isisxml style">5</parm>
+				<parm name="isisxml table"><pft>if v1640 : 'xml' then cat(v1663,'/',v1642) fi</pft></parm>
+
+				<loop>
+
+					<!-- Importa lista de campos -->
+					<field action="import" tag="1667">1667</field>
+					<field action="import" tag="list"><pft>'1001,',v1667</pft></field>
+
+	   			<hl>
+						<label>HIGHLIGHT COMMAND</label>
+
+						<!-- Pega comando hl linha por linha -->
+						<field action="delete" tag="1668">1</field>
+						<flow action="jump"><pft>"END OF HIGHLIGHT COMMAND"n1668</pft></flow>
+						<field action="replace" tag="1669"><pft>v1668[1]</pft></field>
+
+						<!-- Armazena parâmetros -->
+						<field action="delete" tag="1671"><pft>if v1669.6 = 'index=' then 'All' fi</pft></field>
+						<field action="replace" tag="1671"><pft>if v1669.6 = 'index=' then v1669*6 fi</pft></field>
+						<field action="replace" tag="1672"><pft>if v1669.7 = 'prefix=' then v1669*7 fi</pft></field>
+						<field action="replace" tag="1673"><pft>if v1669.7 = 'suffix=' then v1669*7 fi</pft></field>
+						<field action="replace" tag="1674"><pft>if v1669.3 = 'hl=' then v1669*3 fi</pft></field>
+						<flow action="jump"><pft>if a(v1674) then 'HIGHLIGHT COMMAND' fi</pft></flow>
+
+						<!-- Executa o comando hl -->
+						<parm name="prefix"><pft>v1672</pft></parm>
+						<parm name="suffix"><pft>v1673</pft></parm>
+						<parm name="keys">
+							<pft>
+								if size(v1671) = 0 then
+									(v1022/)
+								else
+									(
+										if left(v1022,size(v1671[1])) = v1671[1] then
+											mid(v1022,size(v1671[1])+1,size(v1022))/
+										fi
+									)
+								fi
+							</pft>
+						</parm>
+      				<field action="hl" tag="first line" split="occ"><pft type="reload"><pft>v1674</pft></pft></field>
+						<field action="delete" tag="1674">All</field>
+
+						<!-- Próximo comando hl -->
+						<flow action="jump">HIGHLIGHT COMMAND</flow>
+
+						<label>END OF HIGHLIGHT COMMAND</label>
+
+						<!-- Monta o HTML para cada registro -->
+						<display>
+							<htmlpft>
+								<pft>
+									if v1640 : 'xml' then 
+									else
+										(if p(v1642) then cat(v1663[1],|/|v1642) fi)
+									fi
+								</pft>
+							</htmlpft>
+						</display>
+
+						<display><isisxml><pft>if v1640 : 'xml' then '*' fi</pft></isisxml></display>
+
+			   	</hl>
+
+				</loop>
+
+			</do>
+
+		</loop>
+
+		<!-- Monta o epilogo do HTML -->
+		<display><htmlpft><pft>if v1640 : 'xml' then else cat(v1663,'/',v1643) fi</pft></htmlpft></display>
+
+		<flow action="jump"><pft>if v1640 : 'xml' then else 'SKIP_XML_EPILOG' fi</pft></flow>
+		<parm name="isisxml style">5</parm>
+		<parm name="isisxml table"><pft>cat(v1663,'/',v1643)</pft></parm>
+		<display><isisxml>*</isisxml></display>
+		<display><pft>'</iyp>'/</pft></display>
+		<label>SKIP_XML_EPILOG</label>
+
+	</do>
+
+</section>
+
+</IsisScript>

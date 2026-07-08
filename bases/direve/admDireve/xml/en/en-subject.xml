@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<list id="subject" languag="pt">
+<option><c>E0258</c><v>Acupuncture</v></option>
+<option><c>E0201</c><v>Adolescent, institutionalized</v></option>
+<option><c>E0256</c><v>Adolescence</v></option>
+<option><c>E0001</c><v>Anesthesiology</v></option>
+<option><c>E0204</c><v>Ambulatory care</v></option>
+<option><c>E0259</c><v>Library science</v></option>
+<option><c>E0003</c><v>Biology</v></option>
+<option><c>E0002</c><v>Biochemistry</v></option>
+<option><c>E0004</c><v>Cardiology</v></option>
+<option><c>E0046</c><v>Surgery</v></option>
+<option><c>E0047</c><v>Surgery, cardiovascular</v></option>
+<option><c>E0048</c><v>Surgery, experimental</v></option>
+<option><c>E0049</c><v>Surgery, plastic</v></option>
+<option><c>E0221</c><v>Family practice</v></option>
+<option><c>E0020</c><v>Medical clinics</v></option>
+<option><c>E0202</c><v>Adolescent behavior</v></option>
+<option><c>E0203</c><v>Constitution and bylaws</v></option>
+<option><c>E0007</c><v>Dermatology</v></option>
+<option><c>E0266</c><v>Diabetes, gestational</v></option>
+<option><c>E0008</c><v>Diagnostic imaging</v></option>
+<option><c>E0262</c><v>Human rights</v></option>
+<option><c>E0211</c><v>Sexually transmitted diseases</v></option>
+<option><c>E0212</c><v>Communicable diseases</v></option>
+<option><c>E0255</c><v>Education</v></option>
+<option><c>E0209</c><v>Physical education and training</v></option>
+<option><c>E0206</c><v>Health education</v></option>
+<option><c>E0207</c><v>Education, special</v></option>
+<option><c>E0208</c><v>Sex education</v></option>
+<option><c>E0034</c><v>Physical education and sports</v></option>
+<option><c>E0010</c><v>Endocrinology</v></option>
+<option><c>E0265</c><v>Endodontics</v></option>
+<option><c>E0023</c><v>Nursing</v></option>
+<option><c>E0213</c><v>Public health nursing</v></option>
+<option><c>E0214</c><v>Maternal-child nursing</v></option>
+<option><c>E0215</c><v>Obstetrical nursing</v></option>
+<option><c>E0216</c><v>Pediatric nursing</v></option>
+<option><c>E0005</c><v>Communicable and parasitic diseases</v></option>
+<option><c>E0011</c><v>Epidemiology</v></option>
+<option><c>E0045</c><v>Student</v></option>
+<option><c>E0217</c><v>Family</v></option>
+<option><c>E0032</c><v>Pharmacology</v></option>
+<option><c>E0033</c><v>Pharmacy</v></option>
+<option><c>E0218</c><v>Philosophy</v></option>
+<option><c>E0035</c><v>Physical therapy</v></option>
+<option><c>E0043</c><v>Speech sciences</v></option>
+<option><c>E0013</c><v>Gastroenterology</v></option>
+<option><c>E0014</c><v>Genetics</v></option>
+<option><c>E0015</c><v>Geriatrics</v></option>
+<option><c>E0016</c><v>Gynecology and obstetrics</v></option>
+<option><c>E0210</c><v>Pregnancy in adolescence</v></option>
+<option><c>E0017</c><v>Hematology</v></option>
+<option><c>E0018</c><v>Homeopathy</v></option>
+<option><c>E0219</c><v>Lactation</v></option>
+<option><c>E0019</c><v>Legislation</v></option>
+<option><c>E0220</c><v>Adolescent medicine</v></option>
+<option><c>E0222</c><v>Physical medicine</v></option>
+<option><c>E0009</c><v>Emergency medicine</v></option>
+<option><c>E0044</c><v>Sports medicine</v></option>
+<option><c>E0012</c><v>Forensic medicine</v></option>
+<option><c>E0026</c><v>Orthomolecular medicine</v></option>
+<option><c>E0036</c><v>Preventive medicine</v></option>
+<option><c>E0051</c><v>Veterinary medicine</v></option>
+<option><c>E0021</c><v>Nephrology</v></option>
+<option><c>E0022</c><v>Neurology and neurosurgery</v></option>
+<option><c>E0024</c><v>Nutrition</v></option>
+<option><c>E0223</c><v>Child nutrition</v></option>
+<option><c>E0224</c><v>Mother nutrition</v></option>
+<option><c>E0006</c><v>Dentistry</v></option>
+<option><c>E0263</c><v>Community dentistry</v></option>
+<option><c>E0025</c><v>Ophthalmology</v></option>
+<option><c>E0225</c><v>Medical oncology</v></option>
+<option><c>E0226</c><v>Orientation</v></option>
+<option><c>E0027</c><v>Orthopedics and traumatology</v></option>
+<option><c>E0029</c><v>Otolaryngology</v></option>
+<option><c>E0028</c><v>[Other area]</v></option>
+<option><c>E0030</c><v>Pathology</v></option>
+<option><c>E0227</c><v>Speech-language pathology</v></option>
+<option><c>E0031</c><v>Pediatrics</v></option>
+<option><c>E0257</c><v>Periodontics</v></option>
+<option><c>E0228</c><v>Family planning</v></option>
+<option><c>E0040</c><v>Pulmonary disease</v></option>
+<option><c>E0229</c><v>Psychoanalysis</v></option>
+<option><c>E0230</c><v>Psychodrama</v></option>
+<option><c>E0231</c><v>Psychopharmacology</v></option>
+<option><c>E0038</c><v>Psychology</v></option>
+<option><c>E0232</c><v>Psychology, clinical</v></option>
+<option><c>E0233</c><v>Adolescent psychology</v></option>
+<option><c>E0234</c><v>Psychology, educational</v></option>
+<option><c>E0235</c><v>Psychology, social</v></option>
+<option><c>E0261</c><v>Psychotherapy</v></option>
+<option><c>E0236</c><v>Psychotherapy, group</v></option>
+<option><c>E0037</c><v>Psychiatry</v></option>
+<option><c>E0237</c><v>Adolescent psychiatry</v></option>
+<option><c>E0238</c><v>Child psychiatry</v></option>
+<option><c>E0254</c><v>Puericulture</v></option>
+<option><c>E0041</c><v>Radiotherapy</v></option>
+<option><c>E0240</c><v>Rehabilitation</v></option>
+<option><c>E0239</c><v>Reproduction</v></option>
+<option><c>E0241</c><v>Mental retardation</v></option>
+<option><c>E0042</c><v>Rheumatology</v></option>
+<option><c>E0244</c><v>Women's health</v></option>
+<option><c>E0242</c><v>Maternal and child health</v></option>
+<option><c>E0243</c><v>Mental health</v></option>
+<option><c>E0260</c><v>Occupational health</v></option>
+<option><c>E0039</c><v>Public health</v></option>
+<option><c>E0247</c><v>Social work</v></option>
+<option><c>E0248</c><v>Adolescent health services</v></option>
+<option><c>E0245</c><v>Community health services</v></option>
+<option><c>E0246</c><v>Preventive health services</v></option>
+<option><c>E0249</c><v>Sociology</v></option>
+<option><c>E0250</c><v>Family therapy</v></option>
+<option><c>E0264</c><v>Occupational therapy</v></option>
+<option><c>E0252</c><v>Psychological tests</v></option>
+<option><c>E0253</c><v>Midwifery</v></option>
+<option><c>E0251</c><v>Affective disorders, psychotic</v></option>
+<option><c>E0205</c><v>Substance-related disorders</v></option>
+<option><c>E0050</c><v>Urology</v></option>
+</list>

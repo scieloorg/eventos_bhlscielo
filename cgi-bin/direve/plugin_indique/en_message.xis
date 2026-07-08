@@ -1,0 +1,42 @@
+<!--
+File Name: en_message.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Em Ingles..
+Dependendo da função, mensagens de erro ou sucesso para o IsisStatus 
+(v1102) este e chamadoem cada uma das funções. (insert, update ou delete).
+-->
+
+	<field action="replace" tag="8002">OK</field>
+<flow action="jump"><pft>v1104,'_',v1111</pft></flow>
+
+	<label>en_MSG_UPDATE</label>
+
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Error saving the record. Please try again!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Event successfully saved!' fi</pft></field>
+	
+	<flow action="jump">END_MESSAGE</flow>
+
+
+
+	<label>en_MSG_DELETE</label>
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Error deleting record. Please, try again!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Event deleted!' fi</pft></field>
+	
+	<flow action="jump">END_MESSAGE</flow>
+
+
+
+	<label>en_MSG_INSERT</label>
+		<field action="replace" tag="8010"><pft>if v1102<>'0' then 'Error saving record. Please try again!' fi</pft></field>
+		<field action="replace" tag="8010"><pft>if v1102='0' then 'Your suggestion was sent successfully!
+After the confirmation of the event and data validation, the event will be available in the VHL´s Events Directory.
+' fi</pft></field>	
+	<flow action="jump">END_MESSAGE</flow>
+
+        <label>en_mfn_null</label>
+		<field action="replace" tag="8010"><pft>'Event does not exist'</pft></field>
+	<flow action="jump">END_MESSAGE</flow>

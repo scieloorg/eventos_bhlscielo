@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XML Spy v4.3 (http://www.xmlspy.com) by BIR (BIRWEB) -->
+<root>
+	<host name="http://diretorios.bvs.br"/>
+	<style>
+                <css href="/direve/" name="direve.css"/>
+        </style>
+	<parent>
+		<!--
+		<item href="/direve/?lang=es" img="/direve/image/es/logobvs.gif"/>
+		-->
+		<item href="http://www.bireme.br/" img="/direve/image/es/logobvs.gif"/>
+	</parent>
+	<otherversions>
+		<item href="/direve/index.php?lang=pt">Português</item>
+		<item href="/direve/index.php?lang=en">English</item>
+	</otherversions>
+	<texts>
+		<text id="title">Eventos</text>
+		<text id="january">Enero</text>
+		<text id="february">Febrero</text>
+		<text id="march">Marzo</text>
+		<text id="april">April</text>
+		<text id="may">Mayo</text>
+		<text id="june">Junio</text>
+		<text id="july">Julio</text>
+		<text id="august">Agosto</text>
+		<text id="september">Septiembre</text>
+		<text id="october">Octubre</text>
+		<text id="november">Noviembre</text>
+		<text id="december">Diciembre</text>
+		<text id="identification" img="/direve/image/es/banner.jpg"></text>
+		<text id="more info">más informaciones...</text>
+		<text id="free search">Ingrese una o más palabras</text>
+		<text id="year/month">Año/Mes</text>
+		<text id="search buttom">Búsqueda</text>
+		<text id="all words">Todas las palabras</text>
+		<text id="any word">Cualquier palabra</text>
+		<text id="next events">Próximos Eventos</text>
+		<text id="next events by date">Próximos eventos por fecha</text>
+		<text id="previous events">Eventos anteriores</text>
+		<text id="line" img="/direve/image/es/line.gif"/>
+		<text id="pointer" img="/direve/image/es/pointer.gif"/>
+		<text id="show level">Eventos por Área</text>
+		<text id="browse level">Resultado de la Búsqueda</text>
+		<text id="about event">Acerca del evento</text>
+		<text id="promoter">Promoción</text>
+		<text id="phone">Otras Formas de Contacto</text>
+                <text id="observation">Observaciones</text>
+                <text id="type">Tipo de Evento</text>
+		<text id="fax">Fax</text>
+		<text id="e-mail">Correo Electrónico</text>
+		<text id="thematic area">Área Temática</text>
+		<text id="specific subjects">Temas específicos</text>
+		<text id="oficial language">Idioma oficial</text>
+		<text id="parallel events">Eventos Paralelos</text>
+		<text id="target">Público Objetivo</text>
+		<text id="spanish">Español</text>
+		<text id="portuguese">Portugués</text>
+		<text id="english">Inglés</text>
+		<text id="french">Francés</text>
+		<text id="browse title">Resultado de la Búsqueda</text>
+		<text id="search">Búsqueda:</text>
+		<text id="found events">Eventos encontrados:</text>
+	</texts>
+</root>

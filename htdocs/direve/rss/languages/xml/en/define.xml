@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XML Spy v4.3 (http://www.xmlspy.com) by BIR (BIRWEB) -->
+<root>
+	<host name="http://diretorios.bvs.br"/>
+	<style>
+		<css href="/direve/" name="direve.css"/>
+	</style>
+	<parent>
+		<!--
+		<item href="/direve/?lang=en" img="/direve/image/en/logobvs.gif"/>
+		-->
+		<item href="http://www.bireme.br/" img="/direve/image/en/logobvs.gif"/>
+	</parent>
+	<otherversions>
+		<item href="/direve/index.php?lang=es">Español</item>
+		<item href="/direve/index.php?lang=pt">Português</item>
+	</otherversions>
+	<texts>
+		<text id="title">Events</text>
+		<text id="january">January</text>
+		<text id="february">February</text>
+		<text id="march">March</text>
+		<text id="april">April</text>
+		<text id="may">May</text>
+		<text id="june">June</text>
+		<text id="july">July</text>
+		<text id="august">August</text>
+		<text id="september">September</text>
+		<text id="october">October</text>
+		<text id="november">November</text>
+		<text id="december">December</text>
+		<text id="identification" img="/direve/image/en/banner.jpg"/>
+		<text id="more info">more information...</text>
+		<text id="free search">Search</text>
+		<text id="year/month">Year/Month</text>
+		<text id="search buttom">Search</text>
+		<text id="all words">All words</text>
+		<text id="any word">Any word</text>
+		<text id="next events">Next Events</text>
+		<text id="next events by date">Next Events by Date</text>
+		<text id="previous events">Previous Events</text>
+		<text id="line" img="/direve/image/en/line.gif"/>
+		<text id="pointer" img="/direve/image/en/pointer.gif"/>
+		<text id="show level">Events by area</text>
+		<text id="browse level">Search results</text>
+		<text id="about event">About the event</text>
+		<text id="promoter">Promotion</text>
+		<text id="phone">Other Contact Forms</text>
+		<text id="observation">Observations</text>
+		<text id="type">Event Type</text>
+		<text id="fax">Fax</text>
+		<text id="e-mail">E-Mail</text>
+		<text id="thematic area">Subject Area</text>
+		<text id="specific subjects">Specific Subjects</text>
+		<text id="oficial language">Oficial Language</text>
+		<text id="parallel events">Parallel Events</text>
+		<text id="target">Target</text>
+		<text id="spanish">Spanish</text>
+		<text id="portuguese">Portuguese</text>
+		<text id="english">English</text>
+		<text id="french">French</text>
+		<text id="browse title">Search results</text>
+		<text id="search">Search:</text>
+		<text id="found events">Found Events:</text>
+	</texts>
+</root>

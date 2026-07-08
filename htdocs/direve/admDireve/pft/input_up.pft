@@ -1,0 +1,5 @@
+
+<form action="/xml2html/xmlRoot.php" method="get" name="botton">
+			    <input type="hidden" name="xml" value="http://tamar.bireme.br:3333/cgi-bin/wxis.exe/?IsisScript=direve/admDireveiyp/iyp.xis|iyp_def=direve/admDireve/diradm.def|page=1|"/>
+				<input type="hidden" name="xsl" value="direve/admDireve/xsl/home.xsl"/>
+				<input type="hidden" name="lang" value="pt"/>

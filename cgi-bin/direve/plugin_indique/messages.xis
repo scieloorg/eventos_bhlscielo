@@ -1,0 +1,30 @@
+<!--
+File Name: messages.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: segundo o v1104 que e a lingua usada (pt, es ou en) 
+este escript joga para determinada lingua o determindo escript com as
+mensagens de erro.
+-->
+
+
+<trace>xOn</trace>
+	<flow action="jump"><pft>v1104</pft></flow>
+
+        <label>es</label>
+        <include>direve/plugin_indique/es_message.xis</include>
+
+	<label>pt</label>
+	<include>direve/plugin_indique/pt_message.xis</include>
+
+	<label>en</label>
+	<include>direve/plugin_indique/en_message.xis</include>
+
+
+	<label>END_MESSAGE</label>
+	<display><pft>'<form name="return_message">'</pft></display>
+	<display><pft>@MESSAGE.PFT</pft></display>
+	<display><pft>'</form>'</pft></display>

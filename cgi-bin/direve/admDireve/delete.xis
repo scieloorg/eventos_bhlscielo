@@ -1,0 +1,116 @@
+<IsisScript name="delete">
+<section>
+<!--
+File Name: delete.xis
+Created Date:24/04/2002
+Updated Date:29/05/2002
+Version: 1.0
+Created By: Christian T.
+Updated by: Christian T.
+Description: insere valos digitados no form, deletendo os antigos valores do registro
+especificado por uma busca de id. o retorno e un Isis-status "0" para a operaçao com
+sucesso
+Test Form: insert.html (renomeando o <input type="hidden" name="IsisScript" value="update.xis">
+-->
+	<display><pft>'Content-type: text/html'##</pft></display>
+ 	<trace>xOn</trace>
+	<field action="cgi" tag="6666">xml_back</field>
+	<field action="cgi" tag="6667">xsl_back</field>
+	<field action="cgi" tag="6668">script_back</field>
+	<field action="cgi" tag="1104">lang</field>
+	<field action="cgi" tag="6669">user_type</field>
+	<field action="cgi" tag="6670">login</field>
+	
+    <include>direve/admDireve/path_translated.xis</include>
+	<include>direve/admDireve/cipar.xis</include>
+	<!--
+	<parm name="cipar">
+		<pft>cat('direve/admDireve/direve.cip')</pft>
+	</parm>	
+	-->
+	
+	<display>
+			<pft>'
+				<html>
+					<head>
+						<title>update.xis</title>
+						<script>
+							function wClose()
+							{
+								window.opener.location="',v6668,'?xsl=',v6667,'&xml=',v6666,'&lang=',v1104,'&user_type=',v6669,'&login=',v6670'";
+								window.opener.focus();
+								window.close();					
+							}
+							function wresize()
+							{
+							window.resizeTo(420, 300);
+							document.return_message.close.focus();
+							}
+						</script>
+					<link rel="stylesheet" href="/direve/admDireve/css/diradm.css" type="text/css"/>	
+					</head>
+				<body onLoad="javascript:wresize();" onUnload="javascript:wClose();">'
+			</pft>
+	</display>
+	
+	<do task="search">
+		<field action="cgi" tag="110">id</field>
+	    <parm name="db">direve</parm>
+		<parm name="expression"><pft>'ID_',v110</pft></parm>
+		<field action="define" tag="1001">Isis_Current</field>
+		<field action="define" tag="1002">Isis_Total</field>
+		<loop>
+			<field action="replace" tag="222"><pft>mfn</pft></field>
+			<field action="export" tag="list">222</field>
+		</loop>
+	
+	</do>   
+	<do task="update">
+		<parm name="db">direve</parm>
+		<parm name="mfn"><pft>v222</pft></parm>
+		<parm name="fst"><pft>cat('direve.fst')</pft></parm>
+		<parm name="lockid">
+		<pft>v6670</pft>
+		</parm>
+		<field action="replace" tag="1111"><pft>'delete'</pft></field>					
+		<field action="define" tag="1102">Isis_Status</field>
+		<field action="define" tag="1101">Isis_Lock</field>
+		<field action="replace" tag="1104"><pft>v1104</pft></field>
+		<update>
+			<write>Lock</write>
+			<write>Delete</write>
+                        <field action="export" tag="list">1102</field>
+        </update>
+   </do>
+   
+   <field action="replace" tag="1111">MSG_DELETE</field>
+        
+
+
+        <include>direve/admDireve/messages.xis</include>
+
+	<!--flow action="jump"><pft>'final'</pft></flow>
+	<label>mfn_null</label>
+	<field action="import" tag="list">1001,1104,1111</field>
+	<display><pft>
+	(if v1104 = 'pt' then
+	 		 '<h3> 'registro nao exite'
+			 '</h3>' 
+			 else if v1104 = 'en' then 
+			'<h3> 'file no found'
+			 '</h3>'
+			 else if v1104 = 'es' then
+			 '<h3> 'evento no informado'
+			 '</h3>'
+			  fi fi fi)
+	
+	</pft></display>
+	
+	<label>final</label-->
+	
+	<display>
+		</body>
+	 </html>
+ </display>
+</section>
+</IsisScript>

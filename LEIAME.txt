@@ -1,0 +1,38 @@
+Iniciando a instalação do Aplicativo
+
+descompactar o pacote do DirEve
+
+copiar os arquivos dentro de direve/* para seu diretório webroot respeitando a árvore de diretórios atual (bases,cgi-bin e htdocs)
+
+Assumindo que seu Webroot esteja localizado em: /home/direve, ao final da descompactacao teremos a seguinte o seguinte:
+
+/home/direve/
+	htdocs/direve
+      cgi-bin/direve                               
+      bases/direve
+
+Em htdocs/ deve-se retirar o ".template" e editar os arquivos:
+ htdocs/
+       direve/direve.def.template -> direve/direve.def
+       direve/admDireve/diradm.def.template -> direve/admDireve/diradm.def
+
+Substituir /path/to para o cominho do seu diretório webroot
+
+Sobre Permissões:
+Sugestiona-se trocar o Dono dos arquivos para o Usuário que o Servidor Apache utiliza.
+Setar se necessário a pasta bases/direve recursivamente para 777 e 775 para cgi-bin e htdocs.
+
+acessando o módulo adiministrativo
+
+http://hostname/direve/admDireve
+
+Usuários padrões
+Perfil Documentalista:
+          doc/doc
+Perfil Editor:
+          edi/edi
+Perfil Administrador
+          adm/adm
+
+Dúvidas?
+Entre em contato através de: bvs.technical.support@listas.bireme.b

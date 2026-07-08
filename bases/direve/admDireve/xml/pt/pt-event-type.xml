@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<list id="event-type" language="pt">
+   <option>
+      <v></v>
+      <c></c>
+   </option>
+<option><c>TE0001</c><v>Simpósio</v></option>
+<option><c>TE0002</c><v>Congresso</v></option>
+<option><c>TE0003</c><v>Seminário</v></option>
+<option><c>TE0004</c><v>Fórum</v></option>
+<option><c>TE0005</c><v>Reunião</v></option>
+<option><c>TE0006</c><v>Conferência</v></option>
+<option><c>TE0007</c><v>Encontro</v></option>
+<option><c>TE0008</c><v>Palestra</v></option>
+<option><c>TE0009</c><v>Feiras e exposições</v></option>
+<option><c>TE0010 </c><v>Prêmios e concursos</v></option>
+<option><c>TE0011</c><v>Convenção</v></option>
+<option><c>TE0012</c><v>Jornada</v></option>
+<option><c>TE0013</c><v>Mesa Redonda</v></option>
+<option><c>TE0014</c><v>Colóquio</v></option>
+<option><c>TE0015</c><v>Painel</v></option>
+<option><c>TE0016</c><v>Workshop</v></option>
+</list>

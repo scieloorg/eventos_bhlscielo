@@ -1,0 +1,10 @@
+<function name="stop" action="replace" tag="1">
+
+	<field action="import" tag="list"><pft>v1^i</pft></field>
+
+	<return action="replace" tag="first line" split="occ">
+		<pft><pft>'v1^r/',v1605</pft></pft>
+	</return>
+
+</function>
+

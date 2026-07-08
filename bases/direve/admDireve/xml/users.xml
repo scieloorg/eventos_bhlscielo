@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<users available="">
+  <user name="adm" type="adm" password="adm"/>
+  <user name="doc" type="doc" password="doc"/>
+  <user name="edi" type="ed" password="edi"/>
+</users>

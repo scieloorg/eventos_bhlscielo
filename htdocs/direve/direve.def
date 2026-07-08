@@ -1,0 +1,11 @@
+[SITE INFO]
+
+DEFAULT_LANGUAGE=pt
+VERSION=1.5.3
+
+[ENVIRONMENT]
+
+DOCUMENT_ROOT=/var/www/eventos_bhlscielo_org/htdocs/
+PATH_DATA=/direve/
+PATH_DATABASE=/var/www/eventos_bhlscielo_org/bases/direve/
+SERVERNAME=eventos.bhlscielo.org

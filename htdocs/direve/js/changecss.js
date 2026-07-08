@@ -1,0 +1,2 @@
+if(document.layers) document.write('<LINK REL="STYLESHEET" TYPE="TEXT/CSS" HREF="/bvs_ns.css">');
+if(document.all || document.getElementById) document.write('<LINK REL="STYLESHEET" TYPE="TEXT/CSS" HREF="/bvs_ie.css">');

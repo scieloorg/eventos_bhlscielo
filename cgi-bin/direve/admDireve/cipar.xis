@@ -1,0 +1,33 @@
+
+<field action="replace" tag="5999" split="occ"><pft>cat(v2001,'direve/direve.def')</pft></field>
+<field action="replace" tag="5000">
+	<pft>
+		,(,			  
+  		  ,if v5999 : 'PATH_DATABASE=' then '^b',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		  ,if v5999 : 'PATH_CGI-BIN='  then '^c',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		  ,if v5999 : 'PATH_DATA='     then '^d',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,  			  
+		  ,if v5999 : 'TEMPDIR='   	   then '^t',mid(v5999,instr(v5999,'=')+1,size(v5999)) fi,
+		,),  
+	</pft>
+</field>	
+
+<parm name="cipar">
+	<pft>				
+		,"CI_TEMPDIR="v5000^t,/
+		
+		'GIZMO_XML.*=',	v5000^b, 'admDireve/gizmoXML.*'/
+		'MESSAGE.PFT=',	v2001,  'direve/admDireve/pft/message.pft'/
+		'MANDATORY.I2X=',v2001,	'direve/admDireve/i2x/mandatory.i2x'/
+		'OPTIONAL.I2X=',v2001,	'direve/admDireve/i2x/optional.i2x'/
+		'PUBLISH.I2X=',	v2001,	'direve/admDireve/i2x/publish.i2x'/
+		'PUBLISH.PFT=',	v2001,	'direve/admDireve/pft/publish.pft'/
+		'DEF.I2X=',	v2001,	'direve/admDireve/db-def.i2x'/
+		'CFG.I2X=',	v2001,	'direve/admDireve/config.i2x'/
+
+		'direve.*=',v5000^b,  'admDireve/direve.*'/
+		'gizmoXML.*=',v5000^b,'admDireve/gizmoXML.*'/
+		'index.*=',v5000^b,   'admDireve/index.*'/
+		'MESSAGE.PFT=',v2001, 'direve/admDireve/pft/message.pft'/		
+	
+	</pft>
+</parm>	
